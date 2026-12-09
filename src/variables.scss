@@ -52,7 +52,7 @@ $dark-accent: #FF6B5A;
 }
 
 @mixin tablet {
-    @container (min-width: 768px) {
+    @container (min-width: 640px) {
         @content;
     }
 }
