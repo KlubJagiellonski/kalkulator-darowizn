@@ -3,11 +3,35 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./webComponent.scss";
 
+const scriptUrl = (document.currentScript as HTMLScriptElement).src;
+
 class DonationCalculator extends HTMLElement {
   private root?: ReactDOM.Root;
+  private mountPoint: HTMLDivElement;
+
+  constructor() {
+    super();
+
+    const shadow = this.attachShadow({
+      mode: "open",
+    });
+
+    const stylesheet = document.createElement("link");
+    stylesheet.rel = "stylesheet";
+    stylesheet.href = new URL(
+      "./donation-calculator.css",
+      scriptUrl
+    ).href;
+
+    this.mountPoint = document.createElement("div");
+
+    shadow.append(stylesheet, this.mountPoint);
+  }
 
   connectedCallback() {
-    this.root = ReactDOM.createRoot(this);
+    if (this.root) return;
+
+    this.root = ReactDOM.createRoot(this.mountPoint);
 
     this.root.render(
       <React.StrictMode>
@@ -18,7 +42,13 @@ class DonationCalculator extends HTMLElement {
 
   disconnectedCallback() {
     this.root?.unmount();
+    this.root = undefined;
   }
 }
 
-customElements.define("donation-calculator", DonationCalculator);
+if (!customElements.get("donation-calculator")) {
+  customElements.define(
+    "donation-calculator",
+    DonationCalculator
+  );
+}

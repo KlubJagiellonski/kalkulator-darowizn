@@ -5,20 +5,17 @@
   src: url("./assets/SchibstedGrotesk-Regular.ttf");
 }
 
-donation-calculator {
+:host {
+  display: block;
   font-size: 16px;
+  font-family: "Schibsted Grotesk", sans-serif;
 
   .title {
     margin-bottom: 0;
     margin: 0;
   }
 
-  body {
-    margin: 0;
-  }
-
   * {
-    font-family: "Schibsted Grotesk", sans-serif;
     box-sizing: border-box;
   }
 
