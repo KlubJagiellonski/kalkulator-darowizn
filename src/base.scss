@@ -10,6 +10,17 @@
   box-sizing: border-box;
 }
 
+// Ensure consistent styling across standalone and embedded calculators
+// and prevent unwanted style inheritance from the host page.
+.calculator-container {
+  font-size: 16px;
+  font-family: "Schibsted Grotesk", sans-serif;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: left;
+  letter-spacing: normal;
+}
+
 .title {
   margin-bottom: 0;
   margin: 0;
