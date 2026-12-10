@@ -1,10 +1,5 @@
 @use "./variables" as *;
 
-@font-face {
-  font-family: SchibstedGrotesk;
-  src: url("./assets/SchibstedGrotesk-Regular.ttf");
-}
-
 * {
   font-family: "Schibsted Grotesk", sans-serif;
   box-sizing: border-box;
@@ -75,7 +70,7 @@ p {
 .button {
   padding: 14px 24px;
   font-size: 0.9375em;
-  font-family: SchibstedGrotesk;
+  font-family: "Schibsted Grotesk", sans-serif;
   border-radius: 16px;
   cursor: pointer;
   transition: all 0.3s ease-in-out;

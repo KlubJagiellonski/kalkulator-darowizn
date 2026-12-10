@@ -1,9 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { loadFonts } from "./utils/loadFonts";
 import "./webComponent.scss";
 
 const scriptUrl = (document.currentScript as HTMLScriptElement).src;
+
+// Register shared fonts outside Shadow DOM.
+loadFonts(new URL("./fonts/fonts.css", scriptUrl).href);
 
 class DonationCalculator extends HTMLElement {
   private root?: ReactDOM.Root;
