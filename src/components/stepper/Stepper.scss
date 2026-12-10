@@ -368,11 +368,9 @@
       flex-direction: column;
 
       .steps-box {
-        flex: 1;
-        height: auto !important;
+        // transition: transform 0.5s ease-in-out;
 
         .step {
-          height: 100%;
           padding: 0 36px;
 
           .step-content {

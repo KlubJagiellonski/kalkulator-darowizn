@@ -7,10 +7,11 @@
 .calculator-wrapper {
   border: $border-primary;
   margin: auto;
-  min-height: 100dvh;
+  min-height: auto;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  background-color: #ffffff;
 
   .header-wrapper {
     border-bottom: $border-primary;
@@ -67,7 +68,7 @@
     border-radius: 28px;
     height: auto;
     overflow: hidden;
-    min-height: 645px;
+    min-height: 39em;
 
     .header-wrapper {
       padding: 32px 36px;
@@ -77,6 +78,7 @@
         max-width: none;
         justify-content: space-between;
         align-items: center;
+        gap: 12px;
 
         .header-year {
           display: block;
@@ -97,7 +99,7 @@
     .content-wrapper {
       flex: none;
       flex-direction: row;
-      min-height: 645px;
+      min-height: 39em;
     }
   }
 }
