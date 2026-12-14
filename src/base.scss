@@ -84,7 +84,7 @@ p {
 
   &--chip {
     background-color: $white;
-    border: $border-secondary;
+    border: $border-primary;
     font-weight: 400;
 
     &:not(:disabled):hover {
@@ -160,7 +160,7 @@ p {
 
   &--ghost {
     background-color: $color-ghost;
-    border: $border-secondary;
+    border: $border-primary;
     // outline: none;
     transition: opacity 0.3s ease-in-out;
 

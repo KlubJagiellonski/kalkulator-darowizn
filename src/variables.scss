@@ -3,7 +3,7 @@ $text-primary: var(--dc-color-text, #1A1B22);
 $color-primary: var(--dc-color-accent, #C62D1F);
 $bg-primary: var(--dc-color-background, #F7F6F3);
 $bg-card: var(--dc-color-card, #FFFFFF);
-$border-secondary: 1px solid var(--dc-color-border, #C9C6BF);
+$border-primary: 1px solid var(--dc-color-border, #C9C6BF);
 
 $text-secondary: #6E7180;
 $text-muted: #5A5D6B;
@@ -16,7 +16,7 @@ $color-disabled: #E3E1DC;
 
 $bg-secondary: #F1EFEA;
 
-$border-primary: 1px solid #E3E1DC;
+$border-secondary: 1px solid #E3E1DC;
 
 $white: #ffffff;
 
