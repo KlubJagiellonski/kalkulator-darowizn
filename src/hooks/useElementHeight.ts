@@ -11,7 +11,8 @@ export function useElementHeight<T extends HTMLElement>() {
         if (!element) return
 
         const observer = new ResizeObserver(([entry]) => {
-            setHeight(entry.target.getBoundingClientRect().height)
+            // Use layout pixels even when the editor scales the preview.
+            setHeight(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height)
         })
 
         observer.observe(element)

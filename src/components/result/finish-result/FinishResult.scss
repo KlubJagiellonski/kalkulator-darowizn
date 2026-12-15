@@ -225,7 +225,6 @@
             padding: 36px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             border-top-left-radius: 0;
             border-top-right-radius: 0;
             background-color: transparent;
@@ -242,6 +241,7 @@
             .prec {
                 font-size: 3.5em;
                 line-height: 1.03;
+                letter-spacing: -0.035em;
                 color: $text-primary
             }
 
@@ -261,7 +261,8 @@
                 margin-top: 20px;
 
                 .belt {
-                    border-left: 2px solid $white;
+                    background-color: $color-primary;
+                    border-left: 2px solid $bg-primary;
                 }
             }
 
@@ -298,7 +299,7 @@
 
                 .belt-2 {
                     &::before {
-                        background-color: $color-red;
+                        background-color: $color-primary;
                     }
                 }
             }

@@ -23,6 +23,7 @@
 
             .button-stepper {
                 width: 116px;
+                padding-inline: 20px;
                 transition: opacity 0.4s ease-in-out;
                 margin-bottom: 20px !important;
             }
@@ -67,7 +68,7 @@
     .stepper-wrapper {
         .btns {
             display: flex;
-            border-top: $border-primary;
+            border-top: $border-secondary;
             padding: 0 36px;
             padding-top: 24px;
 

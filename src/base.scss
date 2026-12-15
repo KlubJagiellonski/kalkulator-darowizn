@@ -14,55 +14,55 @@
   line-height: 1.5;
   text-align: left;
   letter-spacing: normal;
+
+  h1 {
+    font-size: 1.25em;
+    letter-spacing: -0.0025em;
+    line-height: 1.25;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  h3 {
+    font-size: 1.125em;
+    letter-spacing: -0.001125em;
+    font-weight: 600;
+    line-height: 1.4375;
+  }
+
+  p,
+  button,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    margin-bottom: 0 !important;
+    color: $text-primary;
+  }
+
+  .stdtxt p,
+  .stdtxt button,
+  .stdtxt h1,
+  .stdtxt h2,
+  .stdtxt h3,
+  .stdtxt h4,
+  .stdtxt h5,
+  .stdtxt h6 {
+    margin-bottom: 0;
+  }
+
+  p {
+    font-size: 0.9375em;
+    line-height: 1.6;
+    margin-bottom: 0;
+    margin: 0;
+  }
 }
 
 .title {
-  margin-bottom: 0;
-  margin: 0;
-}
-
-h1 {
-  font-size: 1.25em;
-  letter-spacing: -0.0025em;
-  line-height: 1.25;
-  font-weight: 600;
-  margin: 0;
-}
-
-h3 {
-  font-size: 1.125em;
-  letter-spacing: -0.001125em;
-  font-weight: 600;
-  line-height: 1.4375;
-}
-
-p,
-button,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin: 0;
-  margin-bottom: 0 !important;
-  color: $text-primary;
-}
-
-.stdtxt p,
-.stdtxt button,
-.stdtxt h1,
-.stdtxt h2,
-.stdtxt h3,
-.stdtxt h4,
-.stdtxt h5,
-.stdtxt h6 {
-  margin-bottom: 0;
-}
-
-p {
-  font-size: 0.9375em;
-  line-height: 1.6;
   margin-bottom: 0;
   margin: 0;
 }
@@ -84,7 +84,7 @@ p {
 
   &--chip {
     background-color: $white;
-    border: $border-secondary;
+    border: $border-primary;
     font-weight: 400;
 
     &:not(:disabled):hover {
@@ -160,7 +160,7 @@ p {
 
   &--ghost {
     background-color: $color-ghost;
-    border: $border-secondary;
+    border: $border-primary;
     // outline: none;
     transition: opacity 0.3s ease-in-out;
 
