@@ -5,6 +5,7 @@
 }
 
 .calculator-wrapper {
+  border-radius: var(--dc-card-radius, 0px);
   border: $border-primary;
   margin: auto;
   min-height: auto;
@@ -66,7 +67,7 @@
 @include tablet {
   .calculator-wrapper {
     max-width: 1240px;
-    border-radius: 28px;
+    border-radius: var(--dc-card-radius, 28px);
     height: auto;
     overflow: hidden;
     min-height: 39em;
