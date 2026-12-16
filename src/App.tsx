@@ -11,7 +11,7 @@ import Result from './components/result/Result'
 import { back } from './utils/back'
 import ResultDetail from './components/result-details/ResultDatil'
 
-function App() {
+function App({ foundationName = "Klub Jagielloński" }: { foundationName?: string }) {
 
   const defaultValues: Values = {
     pit: false,
@@ -76,7 +76,7 @@ function App() {
         <div className='header-wrapper'>
           <div className='header-box'>
             <div className='header-text'>
-              <p className='company-name'>Klub Jagielloński</p>
+              {foundationName && <p className='company-name'>{foundationName}</p>}
               <h1>Ile naprawdę kosztuje Cię darowizna?</h1>
               <p className='text'>Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek.</p>
             </div>
