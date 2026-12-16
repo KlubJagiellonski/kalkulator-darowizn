@@ -53,7 +53,8 @@ $dark-accent: #FF6B5A;
 }
 
 @mixin tablet {
-    @container (min-width: 640px) {
+    // Keep enough room for both columns when the embedding page enlarges the text.
+    @container (min-width: 640px) and (min-width: 39em) {
         @content;
     }
 }

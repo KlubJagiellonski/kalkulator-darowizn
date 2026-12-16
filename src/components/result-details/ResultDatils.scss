@@ -7,6 +7,8 @@
     right: 0;
     bottom: 0;
     pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s 0.4s;
     z-index: 100;
 
     .cover {
@@ -26,6 +28,8 @@
         padding: 24px 20px 28px 20px;
         position: absolute;
         bottom: 0;
+        max-height: 100%;
+        overflow-y: auto;
         display: flex;
         flex-direction: column;
         gap: 16px;
@@ -92,6 +96,8 @@
 
     &.open {
         pointer-events: auto;
+        visibility: visible;
+        transition: none;
 
         .cover {
             background-color: rgba($color: #000000, $alpha: 0.1);

@@ -1,9 +1,11 @@
 @use "./../../../variables" as *;
 
 .alert-wrapper {
+    $duration: 0.5s;
     transform: translate(20%);
     opacity: 0;
-    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out, max-height 0s ease-in-out 0.3s;
+    // Keep the full height until the alert has faded out.
+    transition: opacity $duration ease-in-out, transform $duration ease-in-out, max-height 0s $duration allow-discrete;
     max-height: 0;
     overflow: hidden;
 
@@ -48,8 +50,8 @@
     &.open {
         transform: translate(0);
         opacity: 1;
-        max-height: 150px;
-        transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        max-height: none;
+        transition-delay: 0s;
     }
 }
 

@@ -17,7 +17,7 @@
 
         .prec {
             color: $color-primary;
-            font-size: 3.75em;
+            font-size: min(3.75em, 19cqi);
             font-weight: 600;
             line-height: 1.03;
             letter-spacing: -0.015em;
@@ -48,7 +48,7 @@
             }
 
             .prec {
-                font-size: 4em;
+                font-size: min(4em, 6cqi);
                 line-height: 1;
                 letter-spacing: -0.02375em;
             }

@@ -2,6 +2,7 @@
 
 .calculator-container {
   container-type: inline-size;
+  overflow-wrap: anywhere;
 }
 
 .calculator-wrapper {
@@ -71,7 +72,7 @@
     border-radius: var(--dc-card-radius, 28px);
     height: auto;
     overflow: hidden;
-    min-height: 39em;
+    min-height: min(39em, 624px);
 
     .header-wrapper {
       padding: 32px 36px;
@@ -107,7 +108,7 @@
     .content-wrapper {
       flex: none;
       flex-direction: row;
-      min-height: 39em;
+      min-height: min(39em, 624px);
     }
   }
 }

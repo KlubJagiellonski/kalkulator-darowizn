@@ -5,6 +5,7 @@
 
     .lump-wrapper {
         position: absolute;
+        inset-inline: 0;
         bottom: -14px;
         transform: translateY(100%);
     }
@@ -63,6 +64,7 @@
                 padding-left: 5px;
                 padding-right: 5px;
                 flex: 1;
+                overflow-wrap: normal;
 
                 span {
                     display: none;
@@ -81,6 +83,7 @@
 
         .lump-wrapper {
             position: relative;
+            max-width: 100%;
             bottom: auto;
             transform: translateY(0);
         }
