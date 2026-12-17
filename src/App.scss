@@ -6,8 +6,28 @@
 }
 
 .calculator-wrapper {
+  // Scale by widget width even when large text forces a single column.
+  --_dc-padding-scale: 0.56;
+
+  @container (min-width: 640px) {
+    --_dc-padding-scale: 0.78;
+  }
+
+  @include desktop {
+    --_dc-padding-scale: 1;
+  }
+
+  --_dc-card-padding: calc(var(--dc-card-padding) * var(--_dc-padding-scale));
+  @supports (padding: round(nearest, 1px, 1px)) {
+    --_dc-card-padding: round(nearest, var(--dc-card-padding) * var(--_dc-padding-scale), 1px);
+  }
+
+  // Keep the content rectangle inside the corner arc (1 - 1/√2 ≈ 0.293).
+  --_dc-edge-padding: max(var(--_dc-card-padding), var(--dc-card-radius, 0px) * 0.3);
+
   border-radius: var(--dc-card-radius, 0px);
-  border: $border-primary;
+  border: var(--dc-card-border-width, 1px) solid $border-primary-color;
+  box-shadow: var(--dc-card-shadow, none);
   margin: auto;
   min-height: auto;
   display: flex;
@@ -17,7 +37,7 @@
 
   .header-wrapper {
     border-bottom: $border-primary;
-    padding: 20px;
+    padding: var(--_dc-edge-padding, 20px);
 
     .header-box {
       .header-year {
@@ -38,6 +58,10 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+
+        h1, .text {
+          white-space: pre-line;
+        }
 
         .text {
           color: $text-muted;
@@ -75,7 +99,7 @@
     min-height: min(39em, 624px);
 
     .header-wrapper {
-      padding: 32px 36px;
+      padding: var(--_dc-edge-padding, 32px 36px);
 
       .header-box {
         display: flex;

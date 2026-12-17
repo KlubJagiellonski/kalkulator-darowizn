@@ -3,7 +3,6 @@
 .result {
     .checked-result-who {
         flex: 1;
-        padding: 24px 20px 28px 20px;
 
         .tag {
             font-size: 0.6875em;
@@ -35,7 +34,6 @@
 @include tablet {
     .result {
         .checked-result-who {
-            padding: 36px;
             display: flex;
             flex-direction: column;
             justify-content: center;

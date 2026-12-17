@@ -87,6 +87,7 @@
   }
 
   &--chip {
+    border-radius: var(--dc-field-radius, 16px);
     background-color: $white;
     border: $border-primary;
     font-weight: 400;

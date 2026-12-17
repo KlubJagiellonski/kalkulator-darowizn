@@ -3,7 +3,6 @@
 .result {
     .count-result {
         flex: 1;
-        padding: 24px 20px 28px 20px;
 
         .tag {
             font-size: 0.6875em;
@@ -35,7 +34,6 @@
 @include tablet {
     .result {
         .count-result {
-            padding: 36px;
             display: flex;
             flex-direction: column;
             justify-content: center;

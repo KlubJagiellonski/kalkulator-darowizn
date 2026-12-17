@@ -1,7 +1,7 @@
 @use "./../../variables.scss" as *;
 
 .stepper-wrapper {
-  padding-top: 20px;
+  padding-top: var(--_dc-card-padding, 20px);
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
@@ -11,7 +11,7 @@
   .stepper-count {
     display: grid;
     overflow: hidden;
-    padding: 0 20px;
+    padding: 0 var(--_dc-card-padding, 20px);
 
     .title-wrapper {
       position: relative;
@@ -214,7 +214,7 @@
       .step {
         flex: 1;
         min-width: 0;
-        padding: 0 20px;
+        padding: 0 var(--_dc-card-padding, 20px);
         visibility: hidden;
         transition: visibility 0s ease-in-out 0.5s;
 
@@ -253,7 +253,7 @@
 
 @include tablet {
   .stepper-wrapper {
-    padding-top: 36px;
+    padding-top: var(--_dc-card-padding, 36px);
     max-width: none;
     width: 66%;
     border-right: $border-primary;
@@ -271,7 +271,7 @@
     .stepper-count {
       grid-template-columns: minmax(0, 1fr) min(40%, 260px);
       column-gap: 16px;
-      padding: 0 36px;
+      padding: 0 var(--_dc-card-padding, 36px);
 
       .title-wrapper {
         grid-row: 2;
@@ -381,7 +381,7 @@
         // transition: transform 0.5s ease-in-out;
 
         .step {
-          padding: 0 36px;
+          padding: 0 var(--_dc-card-padding, 36px);
 
           .step-content {
             .title-wrapper {

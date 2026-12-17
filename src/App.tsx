@@ -11,7 +11,17 @@ import Result from './components/result/Result'
 import { back } from './utils/back'
 import ResultDetail from './components/result-details/ResultDatil'
 
-function App({ foundationName = "Klub Jagielloński" }: { foundationName?: string }) {
+type AppProps = {
+  foundationName?: string;
+  headerTitle?: string;
+  headerDescription?: string;
+};
+
+function App({
+  foundationName = "Klub Jagielloński",
+  headerTitle = "Ile naprawdę kosztuje Cię darowizna?",
+  headerDescription = "Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek.",
+}: AppProps) {
 
   const defaultValues: Values = {
     pit: false,
@@ -77,8 +87,8 @@ function App({ foundationName = "Klub Jagielloński" }: { foundationName?: strin
           <div className='header-box'>
             <div className='header-text'>
               {foundationName && <p className='company-name'>{foundationName}</p>}
-              <h1>Ile naprawdę kosztuje Cię darowizna?</h1>
-              <p className='text'>Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek.</p>
+              <h1>{headerTitle}</h1>
+              <p className='text'>{headerDescription}</p>
             </div>
             <p className='header-year'>
               ROK PODATKOWY 2026

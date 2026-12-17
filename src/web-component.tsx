@@ -10,7 +10,7 @@ const scriptUrl = (document.currentScript as HTMLScriptElement).src;
 loadFonts(new URL("./fonts/fonts.css", scriptUrl).href);
 
 class DonationCalculator extends HTMLElement {
-  static observedAttributes = ["data-foundation-name"];
+  static observedAttributes = ["data-foundation-name", "data-header-title", "data-header-description"];
 
   private root?: ReactDOM.Root;
   private mountPoint: HTMLDivElement;
@@ -48,7 +48,11 @@ class DonationCalculator extends HTMLElement {
   private renderCalculator() {
     this.root?.render(
       <React.StrictMode>
-        <App foundationName={this.getAttribute("data-foundation-name") ?? undefined} />
+        <App
+          foundationName={this.getAttribute("data-foundation-name") ?? undefined}
+          headerTitle={this.getAttribute("data-header-title") ?? undefined}
+          headerDescription={this.getAttribute("data-header-description") ?? undefined}
+        />
       </React.StrictMode>
     );
   }

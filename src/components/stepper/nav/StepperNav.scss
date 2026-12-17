@@ -3,7 +3,7 @@
 .stepper-wrapper .btns {
     display: grid;
     grid-template-rows: 1fr;
-    padding: 0 20px 20px;
+    padding: 0 var(--_dc-card-padding, 20px) var(--_dc-card-padding, 20px);
     transition: grid-template-rows 0.5s ease-in-out, padding-bottom 0.5s ease-in-out;
 
     &.hide {
@@ -40,7 +40,7 @@
             justify-content: space-between;
             gap: 16px;
             border-top: $border-secondary;
-            padding: 24px 36px 20px;
+            padding: var(--_dc-edge-padding, 24px 36px 20px);
         }
 
         .btn-box {

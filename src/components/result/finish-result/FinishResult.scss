@@ -3,7 +3,6 @@
 .result {
     .finish-result {
         flex: 1;
-        padding: 24px 20px 28px 20px;
         background-color: $text-primary;
         width: 100%;
         border-top-left-radius: 24px;
@@ -226,7 +225,6 @@
 @include tablet {
     .result {
         .finish-result {
-            padding: 36px;
             display: flex;
             flex-direction: column;
             border-top-left-radius: 0;

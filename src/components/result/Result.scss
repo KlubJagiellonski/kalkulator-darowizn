@@ -26,6 +26,10 @@
         width: 100%;
         visibility: hidden;
 
+        > * {
+            padding: var(--_dc-edge-padding, 24px 20px 28px);
+        }
+
         &.active {
             opacity: 1;
             pointer-events: auto;
@@ -79,6 +83,10 @@
 
         .result-card {
             height: auto;
+
+            > * {
+                padding: var(--_dc-edge-padding, 36px);
+            }
         }
     }
 }
