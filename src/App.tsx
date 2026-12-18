@@ -5,19 +5,26 @@ import FirstStep from './components/stepper/firstStep/FirstStep'
 import SecondStep from './components/stepper/secondStep/SecondStep'
 import ThirdStep from './components/stepper/thirdStep/ThirdStep'
 import FourthStep from './components/stepper/fourthStep/FourthStep'
-import type { Values } from './types/type'
+import type { DonationAmounts, DonationPeriod, Values } from './types/type'
+import { defaultAmounts } from './utils/donationAmounts'
 import StepperNav from './components/stepper/nav/StepperNav'
 import Result from './components/result/Result'
 import { back } from './utils/back'
 import ResultDetail from './components/result-details/ResultDatil'
 
 type AppProps = {
+  amounts?: DonationAmounts;
+  previewPeriod?: DonationPeriod;
+  onPeriodChange?: (period: DonationPeriod) => void;
   foundationName?: string;
   headerTitle?: string;
   headerDescription?: string;
 };
 
 function App({
+  amounts,
+  previewPeriod,
+  onPeriodChange,
   foundationName = "Klub Jagielloński",
   headerTitle = "Ile naprawdę kosztuje Cię darowizna?",
   headerDescription = "Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek.",
@@ -27,13 +34,35 @@ function App({
     pit: false,
     cit: false,
     incomePeriod: "yearly",
-    donationPerid: "once",
-    donationAmount: 500
+    amounts,
+    donationPerid: previewPeriod ?? "once",
+    donationAmount: (amounts?.[previewPeriod ?? "once"] ?? defaultAmounts).selected
   }
 
   const [step, setStep] = useState(1)
-  const [values, setValues] = useState(defaultValues)
+  const [values, storeValues] = useState(defaultValues)
   const [openDetails, setOpenDetails] = useState(false)
+
+  const period = previewPeriod ?? values.donationPerid ?? "once"
+  const list = amounts?.[period] ?? defaultAmounts
+  const previousList = values.amounts?.[period] ?? defaultAmounts
+  const resetAmount = period !== values.donationPerid || list !== previousList
+
+  // Update only the donation, keeping the current step and earlier answers.
+  if (values.amounts !== amounts || resetAmount) {
+    storeValues({
+      ...values, amounts, donationPerid: period,
+      customAmountInput: resetAmount ? undefined : values.customAmountInput,
+      donationAmount: resetAmount ? list.selected : values.donationAmount,
+    })
+  }
+
+  function setValues(next: Values) {
+    if (previewPeriod && next.donationPerid && next.donationPerid !== period) {
+      onPeriodChange?.(next.donationPerid)
+    }
+    storeValues(next)
+  }
 
   const steps = [
     {

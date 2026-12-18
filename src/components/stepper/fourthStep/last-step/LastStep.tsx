@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { defaultAmounts } from "../../../../utils/donationAmounts"
 import type { ValuesProps } from "../../../../types/type"
 import { formatInputValue } from "../../../../utils/formatInputValues"
 import Input from "../../../UI/input/Input"
@@ -12,8 +12,7 @@ interface LastStepProps extends ValuesProps {
 }
 
 function LastStep({ values, setValues, donationSum }: LastStepProps) {
-    const prices = [200, 500, 1000, 2500]
-    const [value, setValue] = useState("")
+    const { options: prices, selected } = values.amounts?.[values.donationPerid ?? "once"] ?? defaultAmounts
 
     const { donationAmount, donationPerid } = values
 
@@ -54,27 +53,29 @@ function LastStep({ values, setValues, donationSum }: LastStepProps) {
             return
         }
 
-        setValue(formatInputValue(sanitized))
-
         setValues({
             ...values,
-            donationAmount: Number(sanitized) ? Number(sanitized): 500
+            customAmountInput: formatInputValue(sanitized),
+            donationAmount: Number(sanitized) || selected
         })
     }
 
     const handleClick = (count: number) => {
-        setValue("")
         setValues({
             ...values,
+            customAmountInput: undefined,
             donationAmount: count
         })
     }
 
-    const handleToggle = (value:  "first" | "second") => {
-
+    const handleToggle = (value: "first" | "second") => {
+        const period = value === "first" ? "once" : "monthly"
+        if (period === donationPerid) return
         setValues({
             ...values,
-            donationPerid: value === "first" ? "once" : "monthly"
+            donationPerid: period,
+            customAmountInput: values.amounts ? undefined : values.customAmountInput,
+            donationAmount: values.amounts?.[period].selected ?? donationAmount
         })
     }
 
@@ -106,7 +107,7 @@ function LastStep({ values, setValues, donationSum }: LastStepProps) {
                     prices.map(count => <button onClick={() => handleClick(count)} key={count} className={`price-btn ${donationAmount === count ? "active" : ""}`}>{count} zł</button>)
                 }
                 <div className="count-input">
-                    <Input ariaLabel="Kwota darowizny w złotych" onChange={handleChange} value={value} placeholder="własna kwota" prefix="zł" />
+                    <Input ariaLabel="Kwota darowizny w złotych" onChange={handleChange} value={values.customAmountInput ?? ""} placeholder="własna kwota" prefix="zł" />
                 </div>
             </div>
             {
