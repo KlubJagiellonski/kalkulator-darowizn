@@ -1,90 +1,80 @@
 @use "./../../../variables.scss" as *;
 
-.stepper-wrapper {
-    .btns {
-        align-items: center;
-        padding-top: 0;
-        padding: 0 20px;
+.stepper-wrapper .btns {
+    display: grid;
+    grid-template-rows: 1fr;
+    padding: 0 var(--_dc-card-padding, 20px) var(--_dc-card-padding, 20px);
+    transition: grid-template-rows 0.5s ease-in-out, padding-bottom 0.5s ease-in-out;
 
-        &.hide {
-            .btn-box {
-                max-height: 0;
-                .button-stepper {
-                    opacity: 0;
-                }
-            }
+    &.hide {
+        grid-template-rows: 0fr;
+        padding-bottom: 0;
+
+        .button-stepper {
+            opacity: 0;
         }
+    }
 
-        .btn-box {
-            flex: 1;
-            max-height: 70px;
-            overflow: hidden;
-            transition: max-width 0.5s ease-in-out, max-height 0.5s ease-in-out;
+    .btn-box {
+        overflow: hidden;
+    }
 
-            .button-stepper {
-                width: 116px;
-                padding-inline: 20px;
-                transition: opacity 0.4s ease-in-out;
-                margin-bottom: 20px !important;
-            }
+    .texts {
+        display: none;
+    }
 
-
-        }
-
-        .texts {
-            position: relative;
-            max-width: 340px;
-            flex: 1;
-            display: none;
-            height: 100%;
-            margin-top: -20px;
-
-            .text {
-                position: absolute;
-                font-size: 0.8125em;
-                line-height: 1.2em;
-                text-align: right;
-                color: $text-secondary;
-                right: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                opacity: 0;
-                transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
-                pointer-events: none;
-                display: flex;
-                justify-self: center;
-                align-self: center;
-
-                &.active {
-                    opacity: 1;
-                    pointer-events: auto;
-                }
-            }
-        }
+    .button-stepper {
+        min-width: 116px;
+        padding-inline: 20px;
+        white-space: nowrap;
+        transition: opacity 0.4s ease-in-out;
     }
 }
 
 @include tablet {
-    .stepper-wrapper {
-        .btns {
+    .stepper-wrapper .btns {
+        &,
+        &.hide {
             display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
             border-top: $border-secondary;
-            padding: 0 36px;
-            padding-top: 24px;
+            padding: var(--_dc-edge-padding, 24px 36px 20px);
+        }
 
-            .btn-box {
-                max-width: 100%;
-            }
+        .btn-box {
+            flex-shrink: 0;
+            max-width: 100%;
+            transition: max-width 0.5s ease-in-out;
+        }
 
-            &.hide {
-                .btn-box {
-                    max-height: none;
-                    max-width: 0;
+        &.hide .btn-box {
+            max-width: 0;
+        }
+
+        .texts {
+            display: block;
+            position: relative;
+            max-width: 340px;
+
+            .text {
+                position: absolute;
+                inset-inline-end: 0;
+                top: 0;
+                font-size: 0.8125em;
+                line-height: 1.2;
+                text-align: right;
+                color: $text-secondary;
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+                pointer-events: none;
+
+                &.active {
+                    position: relative;
+                    opacity: 1;
+                    pointer-events: auto;
                 }
-            }
-
-            .texts {
-                display: block;
             }
         }
     }

@@ -7,7 +7,7 @@
   border-radius: 14px;
   display: flex;
   position: relative;
-  max-width: 350px;
+  max-width: max(350px, 14em);
 
   .toggle-cover {
     background-color: $white;
@@ -48,6 +48,20 @@
 
     .toggle-cover {
       clip-path: inset(0 0 0 50% round 11px);
+    }
+  }
+}
+
+@container (width < 16em) {
+  .toggle-wrapper {
+    flex-direction: column;
+
+    .toggle-cover {
+      clip-path: inset(0 0 50% 0 round 11px);
+    }
+
+    &.second .toggle-cover {
+      clip-path: inset(50% 0 0 0 round 11px);
     }
   }
 }

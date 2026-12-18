@@ -4,9 +4,10 @@
     left: 0;
     right: 0;
     position: relative;
-    max-height: 0;
+    height: 0;
+    interpolate-size: allow-keywords;
     overflow: hidden;
-    transition: max-height 0.5s ease-in-out, visibility 0s ease-in-out 0.5s;
+    transition: height 0.5s ease-in-out, visibility 0s ease-in-out 0.5s;
 
     background-color: $bg-primary;
     border-radius: 16px;
@@ -22,8 +23,7 @@
         padding: 16px;
         border: $border-secondary;
         border-radius: 16px;
-        max-height: 0;
-        transition: max-height 0.5s ease-in-out;
+        height: 0;
 
         .text {
             font-size: 0.8125em;
@@ -48,8 +48,9 @@
             pointer-events: auto;
 
             .rate {
-                width: 68px;
-                height: 48px;
+                min-width: 68px;
+                min-height: 48px;
+                padding: 6px 8px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -58,13 +59,12 @@
     }
 
     &.open {
-        max-height: 250px;
+        height: auto;
         visibility: visible;
-        transition: max-height 0.5s ease-in-out;
+        transition: height 0.5s ease-in-out;
 
         .lump-sum-box {
-            max-height: 250px;
-            transition: none;
+            height: auto;
         }
     }
 }

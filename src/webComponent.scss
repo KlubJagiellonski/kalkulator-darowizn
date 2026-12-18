@@ -1,6 +1,27 @@
 @use "./base";
+@use "./variables" as *;
 
 :host {
   display: block;
   font-size: 16px;
+}
+
+:host([data-button-variant="outline"]) .button--primary {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 var(--dc-button-outline-width, 2px) var(--dc-button-fill, $color-primary);
+  color: var(--dc-button-text, var(--dc-button-fill, $color-primary));
+
+  &:enabled:hover {
+    background-color: $color-chip-hover;
+    background-color: color-mix(in srgb, var(--dc-button-fill, $color-primary) 8%, transparent);
+  }
+
+  &:enabled:active {
+    background-color: $color-chip-active;
+    background-color: color-mix(in srgb, var(--dc-button-fill, $color-primary) 14%, transparent);
+  }
+
+  @media (forced-colors: active) {
+    border: var(--dc-button-outline-width, 2px) solid ButtonText;
+  }
 }

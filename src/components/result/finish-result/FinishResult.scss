@@ -3,7 +3,6 @@
 .result {
     .finish-result {
         flex: 1;
-        padding: 24px 20px 28px 20px;
         background-color: $text-primary;
         width: 100%;
         border-top-left-radius: 24px;
@@ -25,6 +24,8 @@
         .texts-wrapper {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
             justify-content: space-between;
         }
 
@@ -121,7 +122,7 @@
 
             .belt-1,
             .belt-2 {
-                flex-shrink: 0;
+                max-width: 100%;
                 position: relative;
                 display: none;
 
@@ -160,6 +161,8 @@
             .info-box {
                 display: none;
                 justify-content: space-between;
+                flex-wrap: wrap;
+                column-gap: 8px;
 
                 .info-text {
                     font-size: 0.875em;
@@ -222,7 +225,6 @@
 @include tablet {
     .result {
         .finish-result {
-            padding: 36px;
             display: flex;
             flex-direction: column;
             border-top-left-radius: 0;
@@ -239,7 +241,7 @@
             }
 
             .prec {
-                font-size: 3.5em;
+                font-size: min(3.5em, 6cqi);
                 line-height: 1.03;
                 letter-spacing: -0.035em;
                 color: $text-primary

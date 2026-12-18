@@ -62,11 +62,12 @@
 
             .cit-btns {
                 gap: 10px;
+                flex-wrap: wrap;
 
                 .btn-cit {
                     padding-left: 20px;
                     padding-right: 20px;
-                    flex: none;
+                    flex: 0 1 auto;
 
                     span {
                         display: inline;

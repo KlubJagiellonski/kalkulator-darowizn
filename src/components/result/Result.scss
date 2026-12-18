@@ -26,6 +26,10 @@
         width: 100%;
         visibility: hidden;
 
+        > * {
+            padding: var(--_dc-edge-padding, 24px 20px 28px);
+        }
+
         &.active {
             opacity: 1;
             pointer-events: auto;
@@ -37,6 +41,7 @@
 
     .button-next {
         width: 100%;
+        text-wrap: balance;
         font-size: 1em;
         padding: 18px 24px;
     }
@@ -50,7 +55,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: Schibsted Grotesk;
+        font-family: var(--dc-font-family, "Schibsted Grotesk", sans-serif);
         font-weight: 600;
         font-size: 2.125em;
         color: $color-primary;
@@ -78,6 +83,10 @@
 
         .result-card {
             height: auto;
+
+            > * {
+                padding: var(--_dc-edge-padding, 36px);
+            }
         }
     }
 }

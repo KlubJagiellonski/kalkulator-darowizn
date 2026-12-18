@@ -2,22 +2,23 @@
 @use "./buttonColors";
 
 * {
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: var(--dc-font-family, "Schibsted Grotesk", sans-serif);
   box-sizing: border-box;
 }
 
 // Ensure consistent styling across standalone and embedded calculators
 // and prevent unwanted style inheritance from the host page.
 .calculator-container {
-  font-size: 16px;
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-size: calc(var(--dc-text-size, 15px) / 0.9375);
+  font-family: var(--dc-font-family, "Schibsted Grotesk", sans-serif);
   font-weight: normal;
   line-height: 1.5;
   text-align: left;
   letter-spacing: normal;
 
   h1 {
-    font-size: 1.25em;
+    // Scale the heading size for mobile using the original 20px to 26px ratio.
+    font-size: calc(var(--dc-heading-size, 1.625em) * 20 / 26);
     letter-spacing: -0.0025em;
     line-height: 1.25;
     font-weight: 600;
@@ -73,7 +74,7 @@
 .button {
   padding: 14px 24px;
   font-size: 0.9375em;
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: var(--dc-font-family, "Schibsted Grotesk", sans-serif);
   border-radius: 16px;
   cursor: pointer;
   transition: all 0.3s ease-in-out;
@@ -86,6 +87,7 @@
   }
 
   &--chip {
+    border-radius: var(--dc-field-radius, 16px);
     background-color: $white;
     border: $border-primary;
     font-weight: 400;
@@ -99,10 +101,11 @@
   }
 
   &--primary {
-    background-color: $color-primary;
+    background-color: var(--dc-button-fill, $color-primary);
     border: none;
+    border-radius: var(--dc-button-radius, 16px);
     outline: none;
-    color: $white;
+    color: var(--dc-button-text, $white);
     font-weight: 600;
   }
 
@@ -125,8 +128,11 @@
 }
 
 @include tablet {
+  .calculator-container h1 {
+    font-size: var(--dc-heading-size, 1.25em);
+  }
+
   h1 {
-    font-size: 1.625em;
     line-height: 1.269;
     letter-spacing: -0.00325em;
   }

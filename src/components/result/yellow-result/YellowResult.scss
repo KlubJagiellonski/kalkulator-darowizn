@@ -3,7 +3,6 @@
 .result {
     .yellow-result {
         flex: 1;
-        padding: 24px 20px 28px 20px;
         border-top: 1px solid $warning-color;
         background-color: $warning-bg;
 
@@ -54,7 +53,6 @@
     .result {
         .yellow-result {
             border-top: none;
-            padding: 36px;
             display: flex;
             flex-direction: column;
             justify-content: center;

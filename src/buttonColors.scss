@@ -1,14 +1,32 @@
 @use "./variables" as *;
 
-.calculator-container {
-  // Apply fallbacks on the buttons so only custom colors are transformed.
-  --_dc-button-hover: var(--dc-color-accent);
-  --_dc-button-pressed: var(--dc-color-accent);
-  --_dc-button-focus: var(--dc-color-accent);
+@mixin accent-button-colors($accent) {
+  --_dc-button-hover: #{$accent};
+  --_dc-button-pressed: #{$accent};
+  --_dc-button-focus: #{$accent};
 
   @supports (color: color-mix(in srgb, red, black)) {
-    --_dc-button-hover: color-mix(in srgb, var(--dc-color-accent) 85%, black);
-    --_dc-button-pressed: color-mix(in srgb, var(--dc-color-accent) 70%, black);
+    --_dc-button-hover: color-mix(in srgb, #{$accent} 85%, black);
+    --_dc-button-pressed: color-mix(in srgb, #{$accent} 70%, black);
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    // Transfer the lightness and chroma ratios from Figma's Classic states.
+    --_dc-button-hover: oklch(from #{$accent} calc(l * 0.893) calc(c * 0.908) h);
+    --_dc-button-pressed: oklch(from #{$accent} calc(l * 0.775) calc(c * 0.759) h);
+    --_dc-button-focus: oklch(from #{$accent} calc(l * 1.105) calc(c * 1.074) h);
+  }
+}
+
+.calculator-container {
+  // Leave the Classic fallback colors in place when no accent is supplied.
+  @include accent-button-colors(var(--dc-color-accent));
+
+  .button--primary {
+    @include accent-button-colors(var(--dc-button-fill, var(--dc-color-accent)));
+  }
+
+  @supports (color: color-mix(in srgb, red, black)) {
     --_dc-button-border: color-mix(in srgb, var(--dc-color-border) 66%, black);
 
     @container (style(--dc-color-background)) or (style(--dc-color-border)) {
@@ -17,13 +35,6 @@
         --_dc-button-neutral-pressed: color-mix(in srgb, #{$bg-primary} 82%, #{$border-primary-color});
       }
     }
-  }
-
-  @supports (color: oklch(from red l c h)) {
-    // Transfer the lightness and chroma ratios from Figma's Classic states.
-    --_dc-button-hover: oklch(from var(--dc-color-accent) calc(l * 0.893) calc(c * 0.908) h);
-    --_dc-button-pressed: oklch(from var(--dc-color-accent) calc(l * 0.775) calc(c * 0.759) h);
-    --_dc-button-focus: oklch(from var(--dc-color-accent) calc(l * 1.105) calc(c * 1.074) h);
   }
 
   .button--primary,

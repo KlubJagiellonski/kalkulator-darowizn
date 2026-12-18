@@ -3,7 +3,7 @@
 .input-wrapper {
     padding: 10px 14px;
     border: $border-primary;
-    border-radius: 14px;
+    border-radius: var(--dc-field-radius, 14px);
     display: flex;
     align-items: center;
     gap: 10px;
