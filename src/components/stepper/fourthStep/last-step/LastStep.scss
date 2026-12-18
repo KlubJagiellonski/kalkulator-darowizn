@@ -5,6 +5,7 @@
 
     .prices {
         display: grid;
+        align-items: start;
         grid-template-columns: repeat(2, 1fr);
         padding-top: 12px;
         gap: 12px;

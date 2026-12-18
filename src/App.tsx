@@ -6,7 +6,7 @@ import SecondStep from './components/stepper/secondStep/SecondStep'
 import ThirdStep from './components/stepper/thirdStep/ThirdStep'
 import FourthStep from './components/stepper/fourthStep/FourthStep'
 import type { DonationAmounts, DonationPeriod, Values } from './types/type'
-import { defaultAmounts } from './utils/donationAmounts'
+import { belowCustomMinimum, defaultAmounts } from './utils/donationAmounts'
 import StepperNav from './components/stepper/nav/StepperNav'
 import Result from './components/result/Result'
 import { back } from './utils/back'
@@ -46,7 +46,9 @@ function App({
   const period = previewPeriod ?? values.donationPerid ?? "once"
   const list = amounts?.[period] ?? defaultAmounts
   const previousList = values.amounts?.[period] ?? defaultAmounts
-  const resetAmount = period !== values.donationPerid || list !== previousList
+  const resetAmount = period !== values.donationPerid
+    || list.options !== previousList.options || list.selected !== previousList.selected
+    || (list.custom?.enabled === false && !!values.customAmountInput)
 
   // Update only the donation, keeping the current step and earlier answers.
   if (values.amounts !== amounts || resetAmount) {
@@ -97,7 +99,7 @@ function App({
       subtitle: "Jednorazowo albo co miesiąc",
       name: "Kwota",
       children: <FourthStep values={values} setValues={setValues} />,
-      isValid: (step === 4 && !!values.donationAmount),
+      isValid: (step === 4 && !!values.donationAmount && !belowCustomMinimum(values)),
     },
   ]
 
