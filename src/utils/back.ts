@@ -1,3 +1,4 @@
+import { defaultAmounts } from "./donationAmounts"
 import type { ValuesProps } from "../types/type"
 
 interface Back extends ValuesProps {
@@ -11,31 +12,32 @@ export const back = ({ step, setStep, setValues, values }: Back) => {
         newStep = 2
     }
 
+    const resetDonation = {
+        ...values,
+        donationPerid: "once" as const,
+        donationAmount: (values.amounts?.once ?? defaultAmounts).selected,
+        customAmountInput: undefined
+    }
+
     if (newStep === 1) {
         setValues({
-            ...values,
+            ...resetDonation,
             citType: undefined,
             pitType: undefined,
-            donationPerid: "once",
             income: undefined,
             incomePeriod: "yearly",
-            lumpSum: undefined,
-            donationAmount: 500
+            lumpSum: undefined
         })
     } else if (newStep === 2) {
         setValues({
-            ...values,
-            donationPerid: "once",
+            ...resetDonation,
             income: undefined,
-            incomePeriod: "yearly",
-            donationAmount: 500
+            incomePeriod: "yearly"
         })
     } else if (newStep === 3) {
         setValues({
-            ...values,
-            donationPerid: "once",
-            lumpSum: undefined,
-            donationAmount: 500
+            ...resetDonation,
+            lumpSum: undefined
         })
     }
 

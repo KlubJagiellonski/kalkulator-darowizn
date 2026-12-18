@@ -28,3 +28,14 @@
         line-height: 1.53;
     }
 }
+
+.input-wrapper:has([aria-invalid="true"]) {
+    border-color: $color-primary-hover;
+}
+
+.input-error {
+    margin-top: 6px;
+    font-size: 0.875em;
+    line-height: 1.4;
+    color: $color-primary-hover;
+}

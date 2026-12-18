@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { belowCustomMinimum, defaultAmounts } from "../../../../utils/donationAmounts"
 import type { ValuesProps } from "../../../../types/type"
 import { formatInputValue } from "../../../../utils/formatInputValues"
 import Input from "../../../UI/input/Input"
@@ -12,8 +12,7 @@ interface LastStepProps extends ValuesProps {
 }
 
 function LastStep({ values, setValues, donationSum }: LastStepProps) {
-    const prices = [200, 500, 1000, 2500]
-    const [value, setValue] = useState("")
+    const { options: prices, selected, custom } = values.amounts?.[values.donationPerid ?? "once"] ?? defaultAmounts
 
     const { donationAmount, donationPerid } = values
 
@@ -54,27 +53,29 @@ function LastStep({ values, setValues, donationSum }: LastStepProps) {
             return
         }
 
-        setValue(formatInputValue(sanitized))
-
         setValues({
             ...values,
-            donationAmount: Number(sanitized) ? Number(sanitized): 500
+            customAmountInput: formatInputValue(sanitized),
+            donationAmount: sanitized && custom?.enabled ? Number(sanitized) : Number(sanitized) || selected
         })
     }
 
     const handleClick = (count: number) => {
-        setValue("")
         setValues({
             ...values,
+            customAmountInput: undefined,
             donationAmount: count
         })
     }
 
-    const handleToggle = (value:  "first" | "second") => {
-
+    const handleToggle = (value: "first" | "second") => {
+        const period = value === "first" ? "once" : "monthly"
+        if (period === donationPerid) return
         setValues({
             ...values,
-            donationPerid: value === "first" ? "once" : "monthly"
+            donationPerid: period,
+            customAmountInput: values.amounts ? undefined : values.customAmountInput,
+            donationAmount: values.amounts?.[period].selected ?? donationAmount
         })
     }
 
@@ -95,7 +96,7 @@ function LastStep({ values, setValues, donationSum }: LastStepProps) {
                 < Alert
                     shortText="Przy PIT liniowym pokazujemy pełny koszt. Wsparcie nadal ma sens."
                     shortTitle="Darowizna nie obniży Twojego podatku"
-                    show={!!aboveLimit}
+                    show={!!aboveLimit && !belowCustomMinimum(values)}
                     title={`Przy PIT liniowym darowizna nie obniża podatku`}
                     text={`Pokazujemy pełny koszt. Wsparcie nadal ma sens — tylko bez korzyści podatkowej.`}
                 />
@@ -103,17 +104,28 @@ function LastStep({ values, setValues, donationSum }: LastStepProps) {
             <Toggle firstItem="Jednorazowo" secondItem="Co miesiąc" position={donationPerid === "once" ? "first" : "second"} setPosition={handleToggle} />
             <div className="prices">
                 {
-                    prices.map(count => <button onClick={() => handleClick(count)} key={count} className={`price-btn ${donationAmount === count ? "active" : ""}`}>{count} zł</button>)
+                    prices.map(count => <button onClick={() => handleClick(count)} key={count} className={`price-btn ${!values.customAmountInput && donationAmount === count ? "active" : ""}`}>{count} zł</button>)
                 }
-                <div className="count-input">
-                    <Input ariaLabel="Kwota darowizny w złotych" onChange={handleChange} value={value} placeholder="własna kwota" prefix="zł" />
-                </div>
+                {custom?.enabled !== false && (
+                    <div className="count-input">
+                        <Input
+                            ariaLabel="Kwota darowizny w złotych"
+                            onChange={handleChange}
+                            value={values.customAmountInput ?? ""}
+                            placeholder="własna kwota"
+                            prefix="zł"
+                            error={custom && belowCustomMinimum(values)
+                                ? `Minimalna kwota darowizny to ${formatAmount(custom.minimum)} zł.`
+                                : undefined}
+                        />
+                    </div>
+                )}
             </div>
             {
                 donationSum !== undefined &&
                 < Alert
                     shortText="Nadwyżka trafi do organizacji, ale nie obniży podatku."
-                    show={!!aboveLimit}
+                    show={!!aboveLimit && !belowCustomMinimum(values)}
                     title={`Powyżej limitu odliczenia o ${formatAmount(aboveLimit)} zł`}
                     text={`Odliczysz maksymalnie ${formatInputValue(`${donationSum}`)} zł rocznie. Nadwyżka nadal trafia do organizacji — po prostu nie obniża podatku.`}
                 />
