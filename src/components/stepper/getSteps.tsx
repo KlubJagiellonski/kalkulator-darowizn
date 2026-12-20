@@ -1,3 +1,4 @@
+import type { DonationResult } from "../../utils/donationResult"
 import type { ValuesProps } from '../../types/type'
 import { belowCustomMinimum } from '../../utils/donationAmounts'
 import FirstStep from './firstStep/FirstStep'
@@ -8,9 +9,10 @@ import FourthStep from './fourthStep/FourthStep'
 type StepOptions = ValuesProps & {
   step: number
   skipIncome: boolean
+  result: DonationResult
 }
 
-export function getSteps({ values, setValues, step, skipIncome }: StepOptions) {
+export function getSteps({ values, setValues, step, skipIncome, result }: StepOptions) {
   const isTaxScale = values.pit && values.pitType === "scale"
 
   return [
@@ -41,7 +43,7 @@ export function getSteps({ values, setValues, step, skipIncome }: StepOptions) {
           ? "Wyznacza limit odliczenia"
           : "Przy ryczałcie limit liczy się od przychodu",
       name: "Dochód",
-      children: <ThirdStep values={values} setValues={setValues} />,
+      children: <ThirdStep taxRate={result.taxRate} values={values} setValues={setValues} />,
       isValid: !!values.income,
       isBlock: skipIncome
     },
@@ -49,7 +51,7 @@ export function getSteps({ values, setValues, step, skipIncome }: StepOptions) {
       title: "Kwota darowizny",
       subtitle: "Jednorazowo albo co miesiąc",
       name: "Kwota",
-      children: <FourthStep values={values} setValues={setValues} />,
+      children: <FourthStep result={result} values={values} setValues={setValues} />,
       isValid: step === 4 && !!values.donationAmount && !belowCustomMinimum(values),
     },
   ]

@@ -4,18 +4,14 @@ import "./../finish-result/FinishResult.scss"
 
 interface FinishResultProps {
     values: Values
+    annualDonation: number
     setOpenDetails: (open: boolean) => void
 
 }
 
-function FinisEmptyhResult({ values, setOpenDetails }: FinishResultProps) {
+function FinisEmptyhResult({ values, annualDonation, setOpenDetails }: FinishResultProps) {
 
-    const { donationPerid, donationAmount } = values
-
-    const annualDonation =
-        donationPerid === "monthly"
-            ? (donationAmount ?? 0) * 12
-            : (donationAmount ?? 0)
+    const { donationPerid } = values
 
     return (
         <div className="finish-result finish-result-empty">

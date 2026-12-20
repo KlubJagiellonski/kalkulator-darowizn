@@ -1,16 +1,7 @@
 import type { ValuesProps } from "../../../types/type"
 import PitInput from "./pitInput/PitInput"
 
-function ThirdStep({ values, setValues }: ValuesProps) {
-
-    const yearlyIncome =
-        values.incomePeriod === "monthly"
-            ? (values.income ?? 0) * 12
-            : (values.income ?? 0)
-
-    const taxRate = yearlyIncome > 120000 ? 32 : 12
-
-
+function ThirdStep({ values, setValues, taxRate }: ValuesProps & { taxRate: number }) {
     return (
         <div className="step-content">
             {
@@ -32,7 +23,7 @@ function ThirdStep({ values, setValues }: ValuesProps) {
                     title="Twój roczny przychód"
                     setValues={setValues}
                     values={values}
-                    taxRate={values.lumpSum ?? 0}
+                    taxRate={taxRate}
                     info="Przy ryczałcie limit 6% liczy się od przychodu, a nie od dochodu."
                     textEmpty="Kwota z ewidencji przychodów. Możesz ją później zmienić."
                     text="Twoja stawka ryczałtu:" />
@@ -44,7 +35,7 @@ function ThirdStep({ values, setValues }: ValuesProps) {
                     title="Roczny dochód firmy"
                     setValues={setValues}
                     values={values}
-                    taxRate={values.citType === "cit19" ? 19 : 9}
+                    taxRate={taxRate}
                     info="Potrzebny wyłącznie do wyliczenia limitu 10%."
                     textEmpty="Kwota z zeznania CIT-8. Możesz ją później zmienić."
                     text="Stawka CIT:" />

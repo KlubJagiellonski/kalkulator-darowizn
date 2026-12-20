@@ -37,7 +37,7 @@ export const back = ({ step, setStep, setValues, values }: Back) => {
     } else if (newStep === 3) {
         setValues({
             ...resetDonation,
-            lumpSum: undefined
+            lumpSum: values.pitType === "lumpSum" ? values.lumpSum : undefined
         })
     }
 

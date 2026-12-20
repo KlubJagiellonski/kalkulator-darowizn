@@ -29,8 +29,8 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
   })
   const [openDetails, setOpenDetails] = useState(false)
 
-  // Only apply the editor's step when it changes.
-  // After Back takes the user to step 3, the editor may still show step 4.
+// Only react to new step requests from the editor
+// so users can still navigate using the calculator buttons.
   const requestedStep = preview?.requestedStep
   const [lastRequest, setLastRequest] = useState<number>()
   const skipIncome = !answers.cit && answers.pitType === "flat19"

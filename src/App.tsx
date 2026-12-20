@@ -1,4 +1,5 @@
 import './App.scss'
+import { calculateDonation } from './utils/donationResult'
 import Stepper from './components/stepper/Stepper'
 import { getSteps } from './components/stepper/getSteps'
 import StepperNav from './components/stepper/nav/StepperNav'
@@ -20,7 +21,8 @@ function App({
 }: AppProps) {
   const { step, values, setValues, changeStep, skipIncome, openDetails, setOpenDetails } =
     useCalculator(calculatorOptions)
-  const steps = getSteps({ values, setValues, step, skipIncome })
+  const result = calculateDonation(values)
+  const steps = getSteps({ values, setValues, step, skipIncome, result })
 
   return (
     <div className='calculator-container'>
@@ -42,9 +44,9 @@ function App({
             <Stepper step={step} items={steps} setStep={changeStep} />
             <StepperNav values={values} step={step} setStep={changeStep} />
           </div>
-          <Result setOpenDetails={setOpenDetails} values={values} step={step} setStep={changeStep} />
+          <Result result={result} setOpenDetails={setOpenDetails} values={values} step={step} setStep={changeStep} />
         </div>
-        <ResultDetail values={values} open={openDetails} setOpen={setOpenDetails}/>
+        <ResultDetail result={result} flat={skipIncome} open={openDetails} setOpen={setOpenDetails}/>
       </div>
     </div>
   )
