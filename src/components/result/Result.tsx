@@ -1,3 +1,4 @@
+import { belowCustomMinimum } from "../../utils/donationAmounts"
 import { useElementHeight } from "../../hooks/useElementHeight"
 import type { Values } from "../../types/type"
 import CheckedResultWho from "./result-who/pit-result/CheckedResultWho"
@@ -22,6 +23,9 @@ interface ResultProps {
 
 function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProps) {
     const { ref, height } = useElementHeight()
+
+    const isBelowMinimum = step === 4 && belowCustomMinimum(values)
+    const showFinalResult = step === 4 && !isBelowMinimum
 
     const emptyResults = [
         {
@@ -60,7 +64,11 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
             char: "zł",
             text: 'Podaj roczny dochód firmy, a policzymy dokładną kwotę darowizn, którą możecie odliczyć w 2026 roku.',
             smallText: "Nigdzie nie zapisujemy tej liczby."
-        }
+        },
+        {
+            char: "zł",
+            text: "Wpisz kwotę równą minimum lub wyższą albo wybierz jedną z podanych kwot."
+        },
     ]
 
     const greenResults = [
@@ -221,8 +229,14 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 />
             </div>
             <div
-                ref={step == 4 && values.pit && values.pitType === "scale" ? ref : undefined}
-                className={`result-card result-card-7 ${step == 4 && values.pit && values.pitType === "scale" ? "active" : ""}`}
+                ref={isBelowMinimum ? ref : undefined}
+                className={`result-card result-card-8 ${isBelowMinimum ? "active" : ""}`}
+            >
+                <EmptyResult {...emptyResults[7]} />
+            </div>
+            <div
+                ref={showFinalResult && values.pit && values.pitType === "scale" ? ref : undefined}
+                className={`result-card result-card-7 ${showFinalResult && values.pit && values.pitType === "scale" ? "active" : ""}`}
             >
                 <FinishResult
                     taxRate={(values.income ?? 0) <= 120000 ? 12 : 32}
@@ -239,8 +253,8 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 />
             </div>
             <div
-                ref={step == 4 && values.pit && values.pitType === "lumpSum" ? ref : undefined}
-                className={`result-card result-card-7 ${step == 4 && values.pit && values.pitType === "lumpSum" ? "active" : ""}`}
+                ref={showFinalResult && values.pit && values.pitType === "lumpSum" ? ref : undefined}
+                className={`result-card result-card-7 ${showFinalResult && values.pit && values.pitType === "lumpSum" ? "active" : ""}`}
             >
                 <FinishResult
                     taxRate={values.lumpSum ?? 0}
@@ -257,14 +271,14 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 />
             </div>
             <div
-                ref={step == 4 && values.pit && values.pitType === "flat19" ? ref : undefined}
-                className={`result-card result-card-7 ${step == 4 && values.pit && values.pitType === "flat19" ? "active" : ""}`}
+                ref={showFinalResult && values.pit && values.pitType === "flat19" ? ref : undefined}
+                className={`result-card result-card-7 ${showFinalResult && values.pit && values.pitType === "flat19" ? "active" : ""}`}
             >
                 <FinisEmptyhResult values={values} setOpenDetails={setOpenDetails} />
             </div>
             <div
-                ref={step == 4 && values.cit ? ref : undefined}
-                className={`result-card result-card-7 ${step == 4 && values.cit ? "active" : ""}`}
+                ref={showFinalResult && values.cit ? ref : undefined}
+                className={`result-card result-card-7 ${showFinalResult && values.cit ? "active" : ""}`}
             >
                 <FinishResult
                     taxRate={values.citType === "cit19" ? 19 : 9}

@@ -3,6 +3,13 @@ export type CITType = "cit19" | "cit9"
 export type IncomePeriod = "monthly" | "yearly"
 export type DonationPeriod = "monthly" | "once"
 
+export type AmountList = {
+    options: number[]
+    selected: number
+    custom?: { enabled: boolean; minimum: number }
+}
+export type DonationAmounts = Record<DonationPeriod, AmountList>
+
 export interface Values {
     cit: boolean,
     pit: boolean,
@@ -11,6 +18,8 @@ export interface Values {
     income?: number,
     lumpSum?: number
     incomePeriod?: IncomePeriod
+    amounts?: DonationAmounts
+    customAmountInput?: string
     donationAmount?: number
     donationPerid?: DonationPeriod
 }

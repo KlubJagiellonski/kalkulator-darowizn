@@ -1,4 +1,5 @@
 import type { Values } from "../../../types/type"
+import { belowCustomMinimum } from "../../../utils/donationAmounts"
 import { back } from "../../../utils/back"
 import "./StepperNav.scss"
 
@@ -39,7 +40,7 @@ function StepperNav({ step, setStep, values, setValues }: StepperNavProps) {
                 <p className={`text text-3 ${text() == 2 ? "active" : ""}`}>Wybierz stawkę ryczałtu, żeby przejść dalej</p>
                 <p className={`text text-4 ${text() == 3 ? "active" : ""}`}>Odliczenie niedostępne — sprawdź opcje w panelu obok ↗</p>
                 <p className={`text text-5 ${text() == 4 ? "active" : ""}`}>Wybierz stawkę CIT, żeby przejść dalej</p>
-                <p className={`text text-6 ${text() == 5 ? "active" : ""}`}>Wszystko policzone — akcja w panelu obok ↗</p>
+                <p className={`text text-6 ${text() == 5 ? "active" : ""}`}>{belowCustomMinimum(values) ? "Popraw kwotę darowizny" : "Wszystko policzone — akcja w panelu obok ↗"}</p>
                 <p className={`text text-6 ${text() == 6 ? "active" : ""}`}>Podaj kwotę, żeby zobaczyć swój limit</p>
             </div>
         </div>
