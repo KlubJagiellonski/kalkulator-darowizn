@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { DonationAmounts, DonationPeriod, PreviewState, Values } from '../types/type'
 import { back } from '../utils/back'
 import { defaultAmounts } from '../utils/donationAmounts'
-import { getPreviewAnswers, previewDefaults } from '../utils/previewValues'
+import { usePreviewAnswers } from './usePreviewAnswers'
 
 export type CalculatorOptions = {
   preview?: {
@@ -29,8 +29,8 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
   })
   const [openDetails, setOpenDetails] = useState(false)
 
-  // Apply each editor request once. Local navigation can then report a new step
-  // before the editor mirrors it back to the web component.
+  // Only apply the editor's step when it changes.
+  // After Back takes the user to step 3, the editor may still show step 4.
   const requestedStep = preview?.requestedStep
   const [lastRequest, setLastRequest] = useState<number>()
   const skipIncome = !answers.cit && answers.pitType === "flat19"
@@ -42,23 +42,31 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
     }
   }
 
-  const defaults = preview ? previewDefaults(answers, step) : {}
-  const hasExampleData = Object.keys(defaults).length > 0
-  const values = hasExampleData ? { ...answers, ...defaults } : answers
+  // Let users switch between one-time and monthly donations without waiting for the editor.
+  const [lastPeriod, setLastPeriod] = useState(previewPeriod)
+  if (previewPeriod !== lastPeriod) {
+    setLastPeriod(previewPeriod)
+    if (preview && previewPeriod && answers.donationPerid !== previewPeriod) {
+      storeValues({ ...answers, donationPerid: previewPeriod })
+    }
+  }
+  const period = (preview ? answers.donationPerid : previewPeriod ?? answers.donationPerid) ?? "once"
+  const previewAnswers = usePreviewAnswers(answers, step, period, amounts)
+  const values = preview ? previewAnswers.values : answers
+  const hasExampleData = previewAnswers.hasExampleData
   const notifyPreview = preview?.onChange
   useEffect(() => {
     notifyPreview?.({ step, hasExampleData, skippedSteps: skipIncome ? [3] : [] })
   }, [notifyPreview, step, skipIncome, hasExampleData])
 
-  const period = previewPeriod ?? values.donationPerid ?? "once"
   const list = amounts?.[period] ?? defaultAmounts
   const previousList = values.amounts?.[period] ?? defaultAmounts
   const resetAmount = period !== values.donationPerid
     || list.options !== previousList.options || list.selected !== previousList.selected
     || (list.custom?.enabled === false && !!values.customAmountInput)
 
-  // Update only the donation, keeping the current step and earlier answers.
-  if (values.amounts !== amounts || resetAmount) {
+  // When donation settings change, keep the current step and previous answers.
+  if (!preview && (values.amounts !== amounts || resetAmount)) {
     storeValues({
       ...answers, amounts, donationPerid: period,
       customAmountInput: resetAmount ? undefined : values.customAmountInput,
@@ -70,7 +78,7 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
     if (previewPeriod && next.donationPerid && next.donationPerid !== period) {
       onPeriodChange?.(next.donationPerid)
     }
-    storeValues(preview ? getPreviewAnswers(answers, next, defaults) : next)
+    storeValues(preview ? previewAnswers.record(next) : next)
   }
 
   const changeStep = (newStep: number) => {
