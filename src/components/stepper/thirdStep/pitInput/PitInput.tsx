@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import type { ValuesProps } from "../../../../types/type"
 import Input from "../../../UI/input/Input"
 import "./PitInput.scss"
@@ -17,28 +17,27 @@ interface PitInputProps extends ValuesProps {
 }
 
 function PitInput({ values, setValues, taxRate, info, text, textEmpty, title, hint }: PitInputProps) {
-    const { income, incomePeriod } = values
-    const [value, setValue] = useState(formatInputValue(`${income ?? ""}`))
+    const { income, incomePeriod = "yearly" } = values
     const [showHint, setShowHint] = useState(false)
+    // Keep the decimal point and trailing zeros while the user types.
+    // Use the new income value if it changes elsewhere.
+    const [draft, setDraft] = useState<{ amount: number; text: string }>()
+    const value = income === undefined
+        ? ""
+        : formatInputValue(draft?.amount === income ? draft.text : income.toString())
 
-    useEffect(() => {
-        if (values.income === undefined) {
-            setValue("")
+    const handleToggle = (position: "first" | "second") => {
+        const period = position === "first" ? "yearly" : "monthly"
+        if (period === incomePeriod) return
+
+        if (income === undefined) {
+            setValues({ ...values, incomePeriod: period })
+            return
         }
-    }, [values])
 
-    const handleToggle = (value: "first" | "second") => {
-        const come = incomePeriod === "monthly"
-            ? (income ?? 0) * 12
-            : (income ?? 0) / 12
-
-        setValues({
-            ...values,
-            incomePeriod: value === "first" ? "yearly" : "monthly",
-            income: come
-        })
-
-        setValue(formatInputValue(`${come.toFixed(2) ?? ""}`))
+        const amount = period === "yearly" ? income * 12 : income / 12
+        setDraft({ amount, text: amount.toFixed(2) })
+        setValues({ ...values, incomePeriod: period, income: amount })
     }
 
     const handleChange = (value: string | number) => {
@@ -68,12 +67,9 @@ function PitInput({ values, setValues, taxRate, info, text, textEmpty, title, hi
             return
         }
 
-        setValue(formatInputValue(sanitized))
-
-        setValues({
-            ...values,
-            income: Number(sanitized)
-        })
+        const amount = sanitized === "" ? undefined : Number(sanitized)
+        setDraft(amount === undefined ? undefined : { amount, text: sanitized })
+        setValues({ ...values, income: amount })
     }
 
     return (

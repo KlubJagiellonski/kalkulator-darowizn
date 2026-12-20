@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
@@ -9,7 +10,7 @@ describe("scale", () => {
         {
             text: "96000",
             inputText: "96 000",
-            valueText: 9600,
+            valueText: 96000,
         },
         {
             text: "0.",
@@ -36,10 +37,14 @@ describe("scale", () => {
         async ({ text, inputText, valueText }) => {
             const setValues = vi.fn()
 
-            render(
-                <PitInput
-                    values={dumpValues}
-                    setValues={setValues}
+            function ControlledInput() {
+                const [values, update] = useState(dumpValues)
+                return <PitInput
+                    values={values}
+                    setValues={(next) => {
+                        update(next)
+                        setValues(next)
+                    }}
                     info=""
                     taxRate={2}
                     textEmpty=""
@@ -47,7 +52,9 @@ describe("scale", () => {
                     hint=""
                     title=""
                 />
-            )
+            }
+
+            render(<ControlledInput />)
 
             const input = screen.getByRole("textbox")
 
@@ -56,7 +63,7 @@ describe("scale", () => {
 
             expect(input).toHaveValue(inputText)
 
-            expect(setValues).toHaveBeenCalledWith({
+            expect(setValues).toHaveBeenLastCalledWith({
                 ...dumpValues,
                 income: valueText
             })
