@@ -3,6 +3,12 @@ export type CITType = "cit19" | "cit9"
 export type IncomePeriod = "monthly" | "yearly"
 export type DonationPeriod = "monthly" | "once"
 
+export type PreviewState = {
+    step: number
+    hasExampleData: boolean
+    skippedSteps: number[]
+}
+
 export type AmountList = {
     options: number[]
     selected: number

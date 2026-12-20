@@ -16,12 +16,11 @@ import { getPit32CalculateInfo } from "../../utils/pitCalculateInfo"
 interface ResultProps {
     step: number,
     values: Values,
-    setValues: (values: Values) => void
     setStep: (step: number) => void
     setOpenDetails: (open: boolean) => void
 }
 
-function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProps) {
+function Result({ step, values, setStep, setOpenDetails }: ResultProps) {
     const { ref, height } = useElementHeight()
 
     const isBelowMinimum = step === 4 && belowCustomMinimum(values)
@@ -141,7 +140,7 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 ref={step == 2 && values.pit && values.pitType === "flat19" ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.pit && values.pitType == "flat19" ? "active" : ""}`}
             >
-                <YellowResult setValues={setValues} values={values} setStep={setStep} />
+                <YellowResult setStep={setStep} />
             </div>
             <div
                 ref={step == 2 && values.cit && !values.citType ? ref : undefined}

@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { readAmounts } from "./utils/donationAmounts";
-import type { DonationAmounts, DonationPeriod } from "./types/type";
+import type { DonationAmounts, DonationPeriod, PreviewState } from "./types/type";
 import { loadFonts } from "./utils/loadFonts";
 import "./webComponent.scss";
 
@@ -12,7 +12,10 @@ const scriptUrl = (document.currentScript as HTMLScriptElement).src;
 loadFonts(new URL("./fonts/fonts.css", scriptUrl).href);
 
 class DonationCalculator extends HTMLElement {
-  static observedAttributes = ["data-foundation-name", "data-header-title", "data-header-description", "data-amounts", "data-preview-period"];
+  static observedAttributes = [
+    "data-foundation-name", "data-header-title", "data-header-description", "data-amounts",
+    "data-preview-period", "data-preview-mode", "data-preview-step",
+  ];
 
   private amounts?: DonationAmounts;
   private root?: ReactDOM.Root;
@@ -53,11 +56,25 @@ class DonationCalculator extends HTMLElement {
     this.dispatchEvent(new CustomEvent("donation-period-change", { detail: period }));
   };
 
+  private notifyPreview = (detail: PreviewState) => {
+    this.dispatchEvent(new CustomEvent("donation-preview-change", { detail }));
+  };
+
+  private getPreview() {
+    if (this.getAttribute("data-preview-mode") !== "true") return undefined;
+    const step = this.getAttribute("data-preview-step");
+    return {
+      requestedStep: step && /^[1-4]$/.test(step) ? Number(step) : undefined,
+      onChange: this.notifyPreview,
+    };
+  }
+
   private renderCalculator() {
     const period = this.getAttribute("data-preview-period");
     this.root?.render(
       <React.StrictMode>
         <App
+          preview={this.getPreview()}
           amounts={this.amounts}
           previewPeriod={period === "monthly" || period === "once" ? period : undefined}
           onPeriodChange={this.notifyPeriod}
