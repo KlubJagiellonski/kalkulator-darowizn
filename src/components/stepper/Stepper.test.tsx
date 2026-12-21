@@ -47,6 +47,20 @@ describe("Stepper", () => {
     expect(screen.getByText("· Drugi").parentElement).toHaveClass("active")
   })
 
+it("sets aria-current only on the active step for screen readers when skipping a step and going back", () => {
+  const steps = [items[0], { ...items[1], isBlock: true }, items[2]]
+    const setStep = vi.fn()
+    const view = (step: number) => <Stepper items={steps} step={step} setStep={setStep} />
+    const { rerender } = render(view(1))
+    const current = () => screen.getByRole("button", { current: "step" })
+
+    expect(current()).toBe(screen.getByTestId("step-1"))
+    rerender(view(3))
+    expect(current()).toBe(screen.getByTestId("step-3"))
+    rerender(view(1))
+    expect(current()).toBe(screen.getByTestId("step-1"))
+  })
+
   it("changes step when clicking a dot", async () => {
     const setStep = vi.fn()
 

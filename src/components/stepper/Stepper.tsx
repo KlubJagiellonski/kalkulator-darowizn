@@ -57,7 +57,7 @@ function Stepper({ items, step, setStep }: StepperProps) {
                             key={id}
                             onClick={() => changeStep(id + 1)}
                             disabled={!(items[id - 1]?.isValid || step > id + 1) || step === id + 1 || el.isBlock}
-                            aria-current={step === 1 ? "step" : undefined}
+                            aria-current={step === id + 1 ? "step" : undefined}
                             aria-label={`Krok ${id + 1}: ${el.title}`}
                         >
                             <span className={`dot`} />
