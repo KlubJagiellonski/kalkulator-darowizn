@@ -1,23 +1,20 @@
-import type { Values } from "../../types/type"
 import { formatInputValue } from "../../utils/formatInputValues"
 import "./ResultDatils.scss"
 
 interface ResultDetailsProps {
     open?: boolean
     setOpen: (open: boolean) => void
-    values: Values
+    donationAmount: number
 }
 
-function ResultDetailsEmpty({open, values, setOpen}: ResultDetailsProps) {
-    
-    const { donationAmount } = values
+function ResultDetailsEmpty({open, donationAmount, setOpen}: ResultDetailsProps) {
 
     return (
         <div className={`result-details ${open? "open" : "close"}`}>
             <div className="cover" onClick={()=>setOpen(false)}></div>
             <div className="result-details-box">
                 <div className="result-details-header">
-                    <h3 className="title">Dlaczego koszt winosi {formatInputValue(`${donationAmount}`)} zł?</h3>
+                    <h3 className="title">Dlaczego koszt wynosi {formatInputValue(`${donationAmount}`)} zł?</h3>
                     <button className="btn-close" onClick={()=>setOpen(false)}>zamknij</button>
                 </div>
                 <p className="summary">PODSUMOWANIE</p>

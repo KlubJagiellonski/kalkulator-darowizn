@@ -7,19 +7,15 @@ import "./LastStep.scss"
 import Alert from "../../../UI/alert/Alert"
 
 interface LastStepProps extends ValuesProps {
+    annualDonation: number
     donationSum?: number
     ariaLabel?: string
 }
 
-function LastStep({ values, setValues, donationSum }: LastStepProps) {
+function LastStep({ values, setValues, annualDonation, donationSum }: LastStepProps) {
     const { options: prices, selected, custom } = values.amounts?.[values.donationPerid ?? "once"] ?? defaultAmounts
 
     const { donationAmount, donationPerid } = values
-
-    const annualDonation =
-        donationPerid === "monthly"
-            ? (donationAmount ?? 0) * 12
-            : (donationAmount ?? 0)
 
     const aboveLimit = Math.max(
         0,

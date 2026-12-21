@@ -1,18 +1,16 @@
-import type { ReactNode } from "react"
-import type { Values } from "../types/type"
+import type { DonationResult } from "./donationResult"
 import { formatInputValue } from "./formatInputValues"
 
-export const getPit32CalculateInfo = (
-    values: Values,
-    taxDeduction: number,
-    _taxRate: number
-): ReactNode => {
-    const annualIncome =
-        values.incomePeriod === "monthly"
-            ? (values.income ?? 0) * 12
-            : (values.income ?? 0)
-
-    const donationAmount = values.donationAmount ?? 0
+export function getCalculateInfo(result: DonationResult) {
+    const { annualIncome, deductibleAmount, taxDeduction, taxRate } = result
+    if (taxRate !== 32) {
+        return (
+            <>
+                {formatInputValue(`${deductibleAmount}`)} zł odliczenia × {taxRate}% ={" "}
+                {formatInputValue(`${taxDeduction}`)} zł niższego podatku
+            </>
+        )
+    }
 
     const incomeAboveThreshold = Math.max(
         0,
@@ -20,13 +18,13 @@ export const getPit32CalculateInfo = (
     )
 
     const amountAt32 = Math.min(
-        donationAmount,
+        deductibleAmount,
         incomeAboveThreshold
     )
 
     const amountAt12 = Math.max(
         0,
-        donationAmount - amountAt32
+        deductibleAmount - amountAt32
     )
 
     return (
@@ -35,7 +33,7 @@ export const getPit32CalculateInfo = (
             {formatInputValue(`${incomeAboveThreshold}`)} zł
             <br />
 
-            {formatInputValue(`${donationAmount}`)} zł −{" "}
+            {formatInputValue(`${deductibleAmount}`)} zł −{" "}
             {formatInputValue(`${amountAt32}`)} zł ={" "}
             {formatInputValue(`${amountAt12}`)} zł
             <br />
@@ -43,22 +41,6 @@ export const getPit32CalculateInfo = (
             {formatInputValue(`${amountAt32}`)} zł × 32% +{" "}
             {formatInputValue(`${amountAt12}`)} zł × 12% ={" "}
             {formatInputValue(`${taxDeduction}`)} zł niższego podatku
-        </>
-    )
-}
-
-export const getCalculateInfo = (
-    values: Values,
-    taxDeduction: number,
-    taxRate: number
-): ReactNode => {
-
-    return (
-        <>
-            {formatInputValue(`${values.donationAmount}`)} zł
-            {" "}odliczenia × {taxRate}% ={" "}
-            {formatInputValue(`${taxDeduction}`)} zł
-            {" "}niższego podatku
         </>
     )
 }

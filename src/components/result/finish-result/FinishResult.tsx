@@ -1,47 +1,18 @@
-import type React from "react"
-import type { Values } from "../../../types/type"
+import type { DonationPeriod } from "../../../types/type"
+import type { DonationResult } from "../../../utils/donationResult"
 import { formatInputValue } from "../../../utils/formatInputValues"
 import "./FinishResult.scss"
 import { getCalculateInfo } from "../../../utils/pitCalculateInfo"
 
 interface FinishResultProps {
-    values: Values
-    donationSum: number
-    taxDeduction: number
-    taxRate: number
-    taxName: string
-    calculate?: (values: Values, taxDeduction: number, taxRate: number) => React.ReactNode
+    result: DonationResult
+    donationPerid?: DonationPeriod
     setOpenDetails: (open: boolean) => void
-
 }
 
-function FinishResult({ values, donationSum, taxDeduction, taxRate, taxName, calculate, setOpenDetails }: FinishResultProps) {
-    const { donationAmount, donationPerid } = values
-
-    const annualDonation =
-        donationPerid === "monthly"
-            ? (donationAmount ?? 0) * 12
-            : (donationAmount ?? 0)
-
-    const deductibleAmount = Math.min(
-        annualDonation,
-        donationSum
-    )
-
-    const realCost = annualDonation - taxDeduction
-
-    const displayedCost = Math.max(
-        0,
-        realCost
-    )
-
-    const limitUsage =
-        donationSum > 0
-            ? (annualDonation / donationSum) * 100
-            : 0
-
-    const taxCovered = annualDonation - displayedCost
-
+function FinishResult({ result, donationPerid, setOpenDetails }: FinishResultProps) {
+    const { annualDonation, donationSum, taxRate, taxLabel, deductibleAmount, displayedCost, taxCovered } = result
+    const limitUsage = donationSum > 0 ? (annualDonation / donationSum) * 100 : 0
 
     return (
         <div className="finish-result">
@@ -112,7 +83,7 @@ function FinishResult({ values, donationSum, taxDeduction, taxRate, taxName, cal
 
                 <p className="belt-text-2">
                     z darowizny{" "}
-                    {formatInputValue(`${displayedCost}`)} zł
+                    {formatInputValue(`${annualDonation}`)} zł
                 </p>
 
                 <p className="belt-text-3">
@@ -136,7 +107,7 @@ function FinishResult({ values, donationSum, taxDeduction, taxRate, taxName, cal
 
                 <div className="info-box">
                     <p className="info-text">
-                        {taxName}
+                        {taxLabel}
                     </p>
 
                     <p className="info-count">
@@ -170,13 +141,7 @@ function FinishResult({ values, donationSum, taxDeduction, taxRate, taxName, cal
                 />
             </div>
 
-            <p className="info-alg">
-                {
-                    calculate ?
-                        calculate(values, taxDeduction, taxRate) :
-                        getCalculateInfo(values, taxDeduction, taxRate)
-                }
-            </p>
+            <p className="info-alg">{getCalculateInfo(result)}</p>
             <p className="text text-3">
                 Wyliczenie szacunkowe, na podstawie stawki
                 obowiązującej dla podanego dochodu. Nie stanowi

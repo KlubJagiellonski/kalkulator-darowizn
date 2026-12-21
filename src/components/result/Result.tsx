@@ -7,21 +7,19 @@ import "./Result.scss"
 import GreenResult from "./green-result/GreenResult"
 import YellowResult from "./yellow-result/YellowResult"
 import CountResult from "./count-result/CountResult"
-import { calculateForPIT2022 } from "../../alghorytm/2022/pit-calculations-2022"
 import FinishResult from "./finish-result/FinishResult"
-import { calculateForPPE2022 } from "../../alghorytm/2022/ppe-calculations-2022"
 import FinisEmptyhResult from "./finish-empty-result/FinishEmptyResult"
-import { getPit32CalculateInfo } from "../../utils/pitCalculateInfo"
+import type { DonationResult } from "../../utils/donationResult"
 
 interface ResultProps {
+    result: DonationResult
     step: number,
     values: Values,
-    setValues: (values: Values) => void
     setStep: (step: number) => void
     setOpenDetails: (open: boolean) => void
 }
 
-function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProps) {
+function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) {
     const { ref, height } = useElementHeight()
 
     const isBelowMinimum = step === 4 && belowCustomMinimum(values)
@@ -141,7 +139,7 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 ref={step == 2 && values.pit && values.pitType === "flat19" ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.pit && values.pitType == "flat19" ? "active" : ""}`}
             >
-                <YellowResult setValues={setValues} values={values} setStep={setStep} />
+                <YellowResult setStep={setStep} />
             </div>
             <div
                 ref={step == 2 && values.cit && !values.citType ? ref : undefined}
@@ -171,17 +169,7 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 ref={step == 3 && values.pit && values.pitType === "scale" && values.income ? ref : undefined}
                 className={`result-card result-card-7 ${step == 3 && values.pit && values.pitType === "scale" && values.income ? "active" : ""}`}
             >
-                <CountResult
-                    setStep={setStep}
-                    count={
-                        calculateForPIT2022(
-                            values.incomePeriod === "monthly"
-                                ? values.income! * 12
-                                : values.income!,
-                            values.donationAmount
-                        ).donationSum
-                    }
-                />
+                <CountResult setStep={setStep} count={result.donationSum} />
             </div>
             <div
                 ref={step == 3 && values.pit && values.pitType === "lumpSum" && !values.income ? ref : undefined}
@@ -193,17 +181,7 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 ref={step == 3 && values.pit && values.pitType === "lumpSum" && values.income ? ref : undefined}
                 className={`result-card result-card-7 ${step == 3 && values.pit && values.pitType === "lumpSum" && values.income ? "active" : ""}`}
             >
-                <CountResult
-                    setStep={setStep}
-                    count={
-                        calculateForPIT2022(
-                            values.incomePeriod === "monthly"
-                                ? values.income! * 12
-                                : values.income!,
-                            values.donationAmount
-                        ).donationSum
-                    }
-                />
+                <CountResult setStep={setStep} count={result.donationSum} />
             </div>
             <div
                 ref={step == 3 && values.cit && !values.income ? ref : undefined}
@@ -215,18 +193,7 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 ref={step == 3 && values.cit && values.income ? ref : undefined}
                 className={`result-card result-card-7 ${step == 3 && values.cit && values.income ? "active" : ""}`}
             >
-                <CountResult
-                    setStep={setStep}
-                    count={
-                        calculateForPPE2022(
-                            values.incomePeriod === "monthly"
-                                ? values.income! * 12
-                                : values.income!,
-                            values.citType === "cit19" ? 19 : 9,
-                            0.1
-                        ).donationSum
-                    }
-                />
+                <CountResult setStep={setStep} count={result.donationSum} />
             </div>
             <div
                 ref={isBelowMinimum ? ref : undefined}
@@ -235,65 +202,12 @@ function Result({ step, values, setStep, setValues, setOpenDetails }: ResultProp
                 <EmptyResult {...emptyResults[7]} />
             </div>
             <div
-                ref={showFinalResult && values.pit && values.pitType === "scale" ? ref : undefined}
-                className={`result-card result-card-7 ${showFinalResult && values.pit && values.pitType === "scale" ? "active" : ""}`}
+                ref={showFinalResult ? ref : undefined}
+                className={`result-card result-card-7 ${showFinalResult ? "active" : ""}`}
             >
-                <FinishResult
-                    taxRate={(values.income ?? 0) <= 120000 ? 12 : 32}
-                    taxName="Stawka podatku"
-                    values={values}
-                    setOpenDetails={setOpenDetails}
-                    calculate={(values.income ?? 0) <= 120000 ? undefined : getPit32CalculateInfo}
-                    {...calculateForPIT2022(
-                        values.incomePeriod === "monthly"
-                            ? values.income! * 12
-                            : values.income!,
-                        values.donationAmount
-                    )}
-                />
-            </div>
-            <div
-                ref={showFinalResult && values.pit && values.pitType === "lumpSum" ? ref : undefined}
-                className={`result-card result-card-7 ${showFinalResult && values.pit && values.pitType === "lumpSum" ? "active" : ""}`}
-            >
-                <FinishResult
-                    taxRate={values.lumpSum ?? 0}
-                    taxName="Stawka ryczałtu"
-                    values={values}
-                    setOpenDetails={setOpenDetails}
-                    {...calculateForPPE2022(
-                        values.incomePeriod === "monthly"
-                            ? values.income! * 12
-                            : values.income!,
-                        values.lumpSum ?? 0,
-                        values.donationAmount ?? 0
-                    )}
-                />
-            </div>
-            <div
-                ref={showFinalResult && values.pit && values.pitType === "flat19" ? ref : undefined}
-                className={`result-card result-card-7 ${showFinalResult && values.pit && values.pitType === "flat19" ? "active" : ""}`}
-            >
-                <FinisEmptyhResult values={values} setOpenDetails={setOpenDetails} />
-            </div>
-            <div
-                ref={showFinalResult && values.cit ? ref : undefined}
-                className={`result-card result-card-7 ${showFinalResult && values.cit ? "active" : ""}`}
-            >
-                <FinishResult
-                    taxRate={values.citType === "cit19" ? 19 : 9}
-                    taxName="Stawka ryczałtu"
-                    values={values}
-                    setOpenDetails={setOpenDetails}
-                    {...calculateForPPE2022(
-                        values.incomePeriod === "monthly"
-                            ? values.income! * 12
-                            : values.income!,
-                        values.citType === "cit19" ? 19 : 9,
-                        values.donationAmount ?? 0,
-                        0.1
-                    )}
-                />
+                {values.pitType === "flat19"
+                    ? <FinisEmptyhResult values={values} annualDonation={result.annualDonation} setOpenDetails={setOpenDetails} />
+                    : <FinishResult result={result} donationPerid={values.donationPerid} setOpenDetails={setOpenDetails} />}
             </div>
         </div>
     )

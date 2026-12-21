@@ -1,4 +1,4 @@
-import type { Values } from "../../types/type"
+import type { DonationResult } from "../../utils/donationResult"
 import { formatInputValue } from "../../utils/formatInputValues"
 import { getCalculateInfo } from "../../utils/pitCalculateInfo"
 import "./ResultDatils.scss"
@@ -6,32 +6,12 @@ import "./ResultDatils.scss"
 interface ResultDetailsProps {
     open?: boolean
     setOpen: (open: boolean) => void
-    values: Values
-    donationSum: number
-    taxDeduction: number
-    taxRate: number
-    taxName: string
-    taxText?: string
-    calculate?: (values: Values, taxDeduction: number, taxRate: number) => React.ReactNode
+    result: DonationResult
 }
 
-function ResultDetails({ open, values, setOpen, donationSum, taxDeduction, taxRate, taxName, taxText, calculate }: ResultDetailsProps) {
-
-    const { donationAmount, donationPerid, income } = values
-
-    const annualDonation =
-        donationPerid === "monthly"
-            ? (donationAmount ?? 0) * 12
-            : (donationAmount ?? 0)
-
-    const realCost = annualDonation - taxDeduction
-
-    const displayedCost = Math.max(
-        0,
-        realCost
-    )
-
-    const taxCovered = annualDonation - displayedCost
+function ResultDetails({ open, result, setOpen }: ResultDetailsProps) {
+    const { annualIncome, annualDonation, deductibleAmount, displayedCost, taxCovered,
+        taxForm, taxLabel, taxRate, donationSum } = result
 
     return (
         <div className={`result-details ${open ? "open" : "close"}`}>
@@ -42,19 +22,15 @@ function ResultDetails({ open, values, setOpen, donationSum, taxDeduction, taxRa
                     <button className="btn-close" onClick={() => setOpen(false)}>zamknij</button>
                 </div>
                 <p className="summary">PODSUMOWANIE</p>
-                <p className="calculate">{formatInputValue(`${donationAmount}`)} zł darowizny − {formatInputValue(`${taxCovered}`)} zł niższego podatku = {formatInputValue(`${displayedCost}`)} zł realnego kosztu</p>
+                <p className="calculate">{formatInputValue(`${annualDonation}`)} zł darowizny − {formatInputValue(`${taxCovered}`)} zł niższego podatku = {formatInputValue(`${displayedCost}`)} zł realnego kosztu</p>
                 <p className="details">
-                    Forma rozliczenia: {taxName}<br />
-                    Dochód roczny: {formatInputValue(`${income}`)} zł<br />
+                    Forma rozliczenia: {taxForm}<br />
+                    Dochód roczny: {formatInputValue(`${annualIncome}`)} zł<br />
                     Limit odliczenia: {formatInputValue(`${donationSum}`)} zł<br />
-                    Kwota odliczenia: {formatInputValue(`${donationAmount}`)} zł<br />
-                    {taxText ?? "Stawka podatku"}: {taxRate}%
+                    Kwota odliczenia: {formatInputValue(`${deductibleAmount}`)} zł<br />
+                    {taxLabel}: {taxRate}%
                 </p>
-                <p className="text">{
-                    calculate ?
-                        calculate(values, taxDeduction, taxRate) :
-                        getCalculateInfo(values, taxDeduction, taxRate)
-                }</p>
+                <p className="text">{getCalculateInfo(result)}</p>
                 <p className="legal">Wyliczenie jest szacunkowe i nie stanowi porady podatkowej.</p>
             </div>
         </div>
