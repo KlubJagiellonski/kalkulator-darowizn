@@ -89,9 +89,9 @@ The following example shows how to customize the calculator's content, donation 
 
 ```html
 <donation-calculator
-  data-foundation-name="Good Will Foundation"
-  data-header-title="How much does your donation really cost?"
-  data-header-description="Four questions. We'll calculate your tax deduction limit and show how much of your donation is covered by tax savings."
+  data-foundation-name="Klub Jagielloński"
+  data-header-title="Ile naprawdę kosztuje Cię darowizna?"
+  data-header-description="Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek."
   data-button-variant="filled"
   data-amounts='{
     "once": {
@@ -130,7 +130,6 @@ The following example shows how to customize the calculator's content, donation 
   "
 ></donation-calculator>
 ```
-
 
 ## Technologies
 
