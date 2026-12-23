@@ -39,14 +39,96 @@ The generated JavaScript and CSS files will be placed in the `web-component` fol
 Then include the generated files on the target website:
 
 ```html
-<link rel="stylesheet" href="path/to/donation-calculator.css">
-<script src="path/to/donation-calculator.js"></script>
+<script src="path/to/donation-calculator.iife.js"></script>
 ```
 
 and add the component wherever you want it to appear:
 
 ```html
 <donation-calculator></donation-calculator>
+```
+
+## Calculator customization
+
+The calculator can be customized to suit the needs and visual identity of the foundation or organization embedding it on its website. You can adjust the content, available donation amounts, and the overall appearance of the component.
+
+### Calculator content
+
+The following elements can be customized:
+- **Foundation name** – displayed above the calculator title.
+- **Title** – the main calculator heading.
+- **Description** – text explaining how the calculator works, displayed below the title.
+- **Button style** – choose between a filled button and an outlined button.
+
+### Donation amounts
+
+One-time and monthly donations can be configured independently. Available options include:
+- Available donation amounts.
+- The amount selected by default when the calculator is opened.
+- Whether users can enter a custom donation amount.
+- The minimum allowed custom donation amount.
+
+This makes it possible to adjust the suggested amounts to the specific fundraising campaign and the organization's needs.
+
+### Appearance and colors
+
+The calculator's appearance can be adapted to match the organization's visual identity. The following elements can be customized:
+
+- Primary color, used for buttons and active elements.
+- Background color of the calculator and individual cards.
+- Text and border colors.
+- Font family and text size.
+- Heading size.
+- Border radius of buttons, form fields, and cards.
+- Card border width and shadow.
+- Internal card spacing and padding.
+
+### Example
+
+The following example shows how to customize the calculator's content, donation amounts, and color scheme:
+
+```html
+<donation-calculator
+  data-foundation-name="Good Will Foundation"
+  data-header-title="How much does your donation really cost?"
+  data-header-description="Four questions. We'll calculate your tax deduction limit and show how much of your donation is covered by tax savings."
+  data-button-variant="filled"
+  data-amounts='{
+    "once": {
+      "options": [200, 500, 1000, 2500],
+      "selected": 500,
+      "custom": {
+        "enabled": true,
+        "minimum": 10
+      }
+    },
+    "monthly": {
+      "options": [200, 500, 1000, 2500],
+      "selected": 500,
+      "custom": {
+        "enabled": true,
+        "minimum": 10
+      }
+    }
+  }'
+  style="
+    display: block;
+    width: 100%;
+    --dc-color-accent: #1B6B3D;
+    --dc-color-background: #F7F6F3;
+    --dc-color-card: #FFFFFF;
+    --dc-color-text: #1A1B22;
+    --dc-color-border: #C9C6BF;
+    --dc-button-radius: 16px;
+    --dc-field-radius: 14px;
+    --dc-card-radius: 28px;
+    --dc-card-padding: 36px;
+    --dc-card-shadow: none;
+    --dc-font-family: 'Schibsted Grotesk', sans-serif;
+    --dc-text-size: 15px;
+    --dc-heading-size: 26px;
+  "
+></donation-calculator>
 ```
 
 

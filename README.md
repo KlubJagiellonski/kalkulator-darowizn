@@ -39,14 +39,96 @@ Wygenerowane pliki JavaScript oraz CSS zostaną umieszczone w folderze `web-comp
 Następnie należy dołączyć wygenerowane pliki do strony:
 
 ```html
-<link rel="stylesheet" href="path/to/donation-calculator.css">
-<script src="path/to/donation-calculator.js"></script>
+<script src="path/to/donation-calculator.iife.js"></script>
 ```
 
 i umieścić komponent w wybranym miejscu:
 
 ```html
 <donation-calculator></donation-calculator>
+```
+
+## Dostosowanie kalkulatora
+
+Kalkulator można dostosować do potrzeb fundacji lub organizacji, na której stronie zostanie umieszczony. Możliwa jest zmiana treści, dostępnych kwot darowizn oraz wyglądu całego komponentu.
+
+### Treść kalkulatora
+
+Można dostosować:
+- **Nazwę fundacji** – wyświetlaną nad tytułem kalkulatora.
+- **Tytuł** – główny nagłówek kalkulatora.
+- **Opis** – tekst wyjaśniający działanie kalkulatora, wyświetlany pod tytułem.
+- **Wygląd przycisku** – możliwość wyboru przycisku wypełnionego kolorem lub z samym obramowaniem.
+
+### Kwoty darowizn
+
+Dla darowizn jednorazowych i miesięcznych można niezależnie ustawić:
+- Dostępne kwoty do wyboru.
+- Kwotę zaznaczoną domyślnie po otwarciu kalkulatora.
+- Możliwość wpisania własnej kwoty przez użytkownika.
+- Minimalną wartość własnej darowizny.
+
+Dzięki temu można dopasować proponowane kwoty do specyfiki zbiórki i potrzeb organizacji.
+
+### Wygląd i kolorystyka
+
+Wygląd kalkulatora można dopasować do identyfikacji wizualnej organizacji. Możliwa jest zmiana:
+
+- Koloru głównego, wykorzystywanego m.in. w przyciskach i aktywnych elementach.
+- Koloru tła kalkulatora i poszczególnych kart.
+- Koloru tekstu i obramowań.
+- Rodzaju i wielkości czcionki.
+- Wielkości nagłówka.
+- Zaokrąglenia przycisków, pól formularza i kart.
+- Wielkości obramowania i cienia kart.
+- Wewnętrznych odstępów w kartach.
+
+### Przykład
+
+Poniższy przykład pokazuje, jak można zmienić treść, dostępne kwoty darowizn oraz kolorystykę kalkulatora:
+
+```html
+<donation-calculator
+  data-foundation-name="Fundacja Dobra Wola"
+  data-header-title="Ile naprawdę kosztuje Cię darowizna?"
+  data-header-description="Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek."
+  data-button-variant="filled"
+  data-amounts='{
+    "once": {
+      "options": [200, 500, 1000, 2500],
+      "selected": 500,
+      "custom": {
+        "enabled": true,
+        "minimum": 10
+      }
+    },
+    "monthly": {
+      "options": [200, 500, 1000, 2500],
+      "selected": 500,
+      "custom": {
+        "enabled": true,
+        "minimum": 10
+      }
+    }
+  }'
+  style="
+    display: block;
+    width: 100%;
+    --dc-color-accent: #1B6B3D;
+    --dc-color-background: #F7F6F3;
+    --dc-color-card: #FFFFFF;
+    --dc-color-text: #1A1B22;
+    --dc-color-border: #C9C6BF;
+    --dc-button-radius: 16px;
+    --dc-field-radius: 14px;
+    --dc-card-radius: 28px;
+    --dc-card-padding: 36px;
+    --dc-card-shadow: none;
+    --dc-font-family: 'Schibsted Grotesk', sans-serif;
+    --dc-text-size: 15px;
+    --dc-heading-size: 26px;
+  "
+></donation-calculator>
 ```
 
 ## Technologie
