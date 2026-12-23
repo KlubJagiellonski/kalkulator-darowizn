@@ -8,7 +8,7 @@ function ThirdStep({ values, setValues, taxRate }: ValuesProps & { taxRate: numb
                 values.pitType === "scale" &&
                 <PitInput
                     hint="Przychód pomniejszony o koszty jego uzyskania. To od dochodu liczy się podatek — i to on wyznacza limit odliczenia darowizn (6% dla osób prywatnych)."
-                    title="Twój roczny dochód brutto"
+                    title="Twój roczny dochód"
                     setValues={setValues}
                     values={values}
                     taxRate={taxRate}

@@ -36,7 +36,7 @@ export function getSteps({ values, setValues, step, skipIncome, result }: StepOp
       children: <SecondStep values={values} setValues={setValues} />
     },
     {
-      title: isTaxScale ? "Twój roczny dochód brutto" : "Twój roczny przychód",
+      title: isTaxScale ? "Twój roczny dochód" : "Twój roczny przychód",
       subtitle: values.cit
         ? "Wyznacza limit odliczenia 10%"
         : isTaxScale
