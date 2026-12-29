@@ -14,7 +14,7 @@ describe('back', () => {
       donationPerid: 'monthly',
       income: 50000,
       incomePeriod: 'monthly',
-      lumpSum: 10,
+      lumpSum: {rates: [10]},
       donationAmount: 1000,
     };
 
@@ -71,7 +71,7 @@ describe('back', () => {
       donationPerid: 'monthly',
       income: 50000,
       incomePeriod: 'yearly',
-      lumpSum: 10,
+      lumpSum: {rates: [10]},
       donationAmount: 1000,
     };
 
