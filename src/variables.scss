@@ -1,6 +1,7 @@
 // Dynamic color variables 
 $text-primary: var(--dc-color-text, #1A1B22);
 $color-primary: var(--dc-color-accent, #C62D1F);
+$text-on-accent: var(--dc-text-on-accent, var(--_dc-text-on-accent, #FFFFFF));
 $bg-primary: var(--dc-color-background, #F7F6F3);
 $bg-card: var(--dc-color-card, #FFFFFF);
 $border-primary-color: var(--dc-color-border, #C9C6BF);
