@@ -46,7 +46,9 @@ export function calculateDonation(values: Values) {
             const threshold = lumpSum?.threshold
 
             return {
-                taxRate: Array.isArray(taxRates) ? taxRates[0] : taxRates,
+                taxRate: Array.isArray(taxRates)
+                        ? taxRates.join("% / ")
+                        : taxRates,
                 taxRates: Array.isArray(taxRates) ? taxRates : undefined,
                 taxThreshold: threshold,
                 taxLabel: "Stawka ryczałtu",

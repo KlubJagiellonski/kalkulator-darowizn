@@ -1,3 +1,4 @@
+
 import type { DonationResult } from "./donationResult"
 import { formatInputValue } from "./formatInputValues"
 
@@ -13,7 +14,6 @@ export function getCalculateInfo(result: DonationResult) {
         taxThreshold,
     } = result
 
-    // Ryczałt z progiem i dwiema stawkami
     if (taxRates?.length === 2 && taxThreshold !== undefined) {
         const firstIncome = Math.min(annualIncome, taxThreshold)
         const secondIncome = Math.max(0, annualIncome - taxThreshold)
@@ -30,33 +30,67 @@ export function getCalculateInfo(result: DonationResult) {
                 : 0
         )
 
+        const firstPercentage = roundMoney(
+            annualIncome > 0 ? (firstIncome / annualIncome) * 100 : 0
+        )
+
+        const secondPercentage = roundMoney(
+            annualIncome > 0 ? (secondIncome / annualIncome) * 100 : 0
+        )
+
+        const hasFirstDeduction = firstDeduction > 0
+        const hasSecondDeduction = secondDeduction > 0
+
         return (
             <>
-                {formatInputValue(`${annualIncome}`)} zł −{" "}
-                {formatInputValue(`${taxThreshold}`)} zł ={" "}
-                {formatInputValue(`${secondIncome}`)} zł nadwyżki
-                <br />
+                {secondIncome > 0 && (
+                    <>
+                        {formatInputValue(`${annualIncome}`)} zł −{" "}
+                        {formatInputValue(`${taxThreshold}`)} zł ={" "}
+                        {formatInputValue(`${secondIncome}`)} zł nadwyżki
+                        <br />
+                    </>
+                )}
 
-                {formatInputValue(`${deductibleAmount}`)} zł ×{" "}
-                {formatInputValue(
-                    `${roundMoney(annualIncome > 0 ? firstIncome / annualIncome * 100 : 0)}`
-                )}% = {formatInputValue(`${firstDeduction}`)} zł
-                <br />
+                {hasFirstDeduction && (
+                    <>
+                        {formatInputValue(`${deductibleAmount}`)} zł ×{" "}
+                        {formatInputValue(`${firstPercentage}`)}% ={" "}
+                        {formatInputValue(`${firstDeduction}`)} zł
+                        <br />
+                    </>
+                )}
 
-                {formatInputValue(`${deductibleAmount}`)} zł ×{" "}
-                {formatInputValue(
-                    `${roundMoney(annualIncome > 0 ? secondIncome / annualIncome * 100 : 0)}`
-                )}% = {formatInputValue(`${secondDeduction}`)} zł
-                <br />
+                {hasSecondDeduction && (
+                    <>
+                        {formatInputValue(`${deductibleAmount}`)} zł ×{" "}
+                        {formatInputValue(`${secondPercentage}`)}% ={" "}
+                        {formatInputValue(`${secondDeduction}`)} zł
+                        <br />
+                    </>
+                )}
 
-                {formatInputValue(`${firstDeduction}`)} zł × {taxRates[0]}% +{" "}
-                {formatInputValue(`${secondDeduction}`)} zł × {taxRates[1]}% ={" "}
+                {hasFirstDeduction && hasSecondDeduction ? (
+                    <>
+                        {formatInputValue(`${firstDeduction}`)} zł × {taxRates[0]}% +{" "}
+                        {formatInputValue(`${secondDeduction}`)} zł × {taxRates[1]}%
+                    </>
+                ) : hasFirstDeduction ? (
+                    <>
+                        {formatInputValue(`${firstDeduction}`)} zł × {taxRates[0]}%
+                    </>
+                ) : (
+                    <>
+                        {formatInputValue(`${secondDeduction}`)} zł × {taxRates[1]}%
+                    </>
+                )}
+
+                {" = "}
                 {formatInputValue(`${taxDeduction}`)} zł niższego podatku
             </>
         )
     }
 
-    // Jedna stawka podatku
     if (taxRate !== 32) {
         return (
             <>
@@ -66,11 +100,7 @@ export function getCalculateInfo(result: DonationResult) {
         )
     }
 
-    // Skala podatkowa 12% / 32%
-    const incomeAboveThreshold = Math.max(
-        0,
-        annualIncome - 120000
-    )
+    const incomeAboveThreshold = Math.max(0, annualIncome - 120000)
 
     const amountAt32 = Math.min(
         deductibleAmount,
@@ -84,17 +114,39 @@ export function getCalculateInfo(result: DonationResult) {
 
     return (
         <>
-            {formatInputValue(`${annualIncome}`)} zł − 120 000 zł ={" "}
-            {formatInputValue(`${incomeAboveThreshold}`)} zł
-            <br />
+            {incomeAboveThreshold > 0 && (
+                <>
+                    {formatInputValue(`${annualIncome}`)} zł − 120 000 zł ={" "}
+                    {formatInputValue(`${incomeAboveThreshold}`)} zł
+                    <br />
+                </>
+            )}
 
-            {formatInputValue(`${deductibleAmount}`)} zł −{" "}
-            {formatInputValue(`${amountAt32}`)} zł ={" "}
-            {formatInputValue(`${amountAt12}`)} zł
-            <br />
+            {amountAt32 > 0 && amountAt12 > 0 && (
+                <>
+                    {formatInputValue(`${deductibleAmount}`)} zł −{" "}
+                    {formatInputValue(`${amountAt32}`)} zł ={" "}
+                    {formatInputValue(`${amountAt12}`)} zł
+                    <br />
+                </>
+            )}
 
-            {formatInputValue(`${amountAt32}`)} zł × 32% +{" "}
-            {formatInputValue(`${amountAt12}`)} zł × 12% ={" "}
+            {amountAt32 > 0 && amountAt12 > 0 ? (
+                <>
+                    {formatInputValue(`${amountAt32}`)} zł × 32% +{" "}
+                    {formatInputValue(`${amountAt12}`)} zł × 12%
+                </>
+            ) : amountAt32 > 0 ? (
+                <>
+                    {formatInputValue(`${amountAt32}`)} zł × 32%
+                </>
+            ) : (
+                <>
+                    {formatInputValue(`${amountAt12}`)} zł × 12%
+                </>
+            )}
+
+            {" = "}
             {formatInputValue(`${taxDeduction}`)} zł niższego podatku
         </>
     )
