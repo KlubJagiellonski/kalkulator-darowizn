@@ -11,7 +11,7 @@ export function previewDefaults(answers: Values, step: number): Partial<Values> 
     } else if (!answers.pitType) {
       defaults.pitType = "scale"
     } else if (answers.pitType === "lumpSum" && !answers.lumpSum) {
-      defaults.lumpSum = 8.5
+      defaults.lumpSum =  { rates: [8.5] }
     }
   }
   if (step === 4 && answers.pitType !== "flat19" && !answers.income) {

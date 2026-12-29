@@ -21,7 +21,7 @@ describe("preview prerequisites", () => {
     expect(previewDefaults({ ...empty, cit: true }, 4)).toEqual({ citType: "cit19", income: 100000 })
     expect(previewDefaults({ ...individual, pitType: "flat19", income: undefined }, 4)).toEqual({})
     expect(previewDefaults({ ...individual, pitType: "lumpSum", incomePeriod: "monthly", income: undefined }, 4))
-      .toEqual({ lumpSum: 8.5, income: 100000 / 12 })
+      .toEqual({ lumpSum: {rates: [8.5]}, income: 100000 / 12 })
   })
 
   it("clears incompatible answers when the donor or PIT form changes", () => {
@@ -30,7 +30,7 @@ describe("preview prerequisites", () => {
     expect(changed.income).toBeUndefined()
     const lump = getPreviewAnswers(individual, { ...individual, pitType: "lumpSum" }, 2)
     expect(lump.income).toBeUndefined()
-    const flat = getPreviewAnswers({ ...lump, income: 25000, lumpSum: 12 }, { ...lump, pitType: "flat19" }, 2)
+    const flat = getPreviewAnswers({ ...lump, income: 25000, lumpSum: {rates: [12]} }, { ...lump, pitType: "flat19" }, 2)
     expect(flat.lumpSum).toBeUndefined()
     expect(flat.income).toBeUndefined()
   })
@@ -38,9 +38,9 @@ describe("preview prerequisites", () => {
   it("keeps compatible income and a reselected lump sum rate", () => {
     const company: Values = { pit: false, cit: true, citType: "cit9", income: 140000 }
     expect(getPreviewAnswers(company, { ...company, citType: "cit19" }, 2).income).toBe(140000)
-    const lump: Values = { ...individual, pitType: "lumpSum", lumpSum: 12 }
+    const lump: Values = { ...individual, pitType: "lumpSum", lumpSum: {rates: [12]} }
     expect(getPreviewAnswers(lump, { ...lump, lumpSum: undefined }, 2)).toEqual(lump)
-    expect(getPreviewAnswers(lump, { ...lump, lumpSum: 14 }, 2).income).toBe(150000)
+    expect(getPreviewAnswers(lump, { ...lump, lumpSum: {rates: [14]} }, 2).income).toBe(150000)
     expect(getPreviewAnswers(individual, individual, 1)).toEqual(individual)
   })
 

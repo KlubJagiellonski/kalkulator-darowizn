@@ -205,23 +205,24 @@ describe("consistent results across tax paths", () => {
 
 describe("annual amounts in the result and details", () => {
   it.each([
-    { donor: /Osoba Prywatna/i, form: /skala/i, cost: "1 056 zł" },
-    { donor: /Osoba Prywatna/i, form: /^ryczałt$/i, cost: "1 098 zł" },
-    { donor: /Osoba Prywatna/i, form: /liniowy 19%/i, cost: "1 200 zł" },
-    { donor: /Firma/, form: /CIT 9%/, cost: "1 092 zł" },
-    { donor: /Firma/, form: /CIT 19%/, cost: "972 zł" },
-  ])("uses twelve monthly donations for $form", ({ donor, form, cost }) => {
-    const { click, jump, result } = calculator()
-    click(donor)
-    jump(2)
-    click(form)
-    jump(4)
-    click(/^Co miesiąc$/)
-    fireEvent.change(screen.getByLabelText("Kwota darowizny w złotych"), { target: { value: "100" } })
-    expect(result().getByRole("heading", { level: 2 }).textContent).toBe(cost)
-    click(/Szczegóły wyliczenia/)
-    const equation = screen.getByText(/zł darowizny −/)
-    expect(equation).toHaveTextContent("1 200 zł darowizny")
-    expect(equation).toHaveTextContent(`= ${cost} realnego kosztu`)
-  })
+  { donor: /Osoba Prywatna/i, form: /skala/i, cost: "1 056 zł" },
+  { donor: /Osoba Prywatna/i, form: /^ryczałt$/i, rate: /^ryczałt 8,5%$/, cost: "1 098 zł" },
+  { donor: /Osoba Prywatna/i, form: /liniowy 19%/i, cost: "1 200 zł" },
+  { donor: /Firma/, form: /CIT 9%/, cost: "1 092 zł" },
+  { donor: /Firma/, form: /CIT 19%/, cost: "972 zł" },
+])("uses twelve monthly donations for $form", ({ donor, form, rate, cost }) => {
+  const { click, jump, result } = calculator()
+  click(donor)
+  jump(2)
+  click(form)
+  if (rate) click(rate)
+  jump(4)
+  click(/^Co miesiąc$/)
+  fireEvent.change(screen.getByLabelText("Kwota darowizny w złotych"), { target: { value: "100" } })
+  expect(result().getByRole("heading", { level: 2 }).textContent).toBe(cost)
+  click(/Szczegóły wyliczenia/)
+  const equation = screen.getByText(/zł darowizny −/)
+  expect(equation).toHaveTextContent("1 200 zł darowizny")
+  expect(equation).toHaveTextContent(`= ${cost} realnego kosztu`)
+})
 })
