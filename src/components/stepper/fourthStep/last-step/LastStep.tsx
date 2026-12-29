@@ -100,7 +100,7 @@ function LastStep({ values, setValues, annualDonation, donationSum }: LastStepPr
             <Toggle firstItem="Jednorazowo" secondItem="Co miesiąc" position={donationPerid === "once" ? "first" : "second"} setPosition={handleToggle} />
             <div className="prices">
                 {
-                    prices.map(count => <button onClick={() => handleClick(count)} key={count} className={`price-btn ${!values.customAmountInput && donationAmount === count ? "active" : ""}`}>{count} zł</button>)
+                    prices.map(count => <button aria-pressed={!values.customAmountInput && donationAmount === count} onClick={() => handleClick(count)} key={count} className={`price-btn ${!values.customAmountInput && donationAmount === count ? "active" : ""}`}>{count} zł</button>)
                 }
                 {custom?.enabled !== false && (
                     <div className="count-input">
