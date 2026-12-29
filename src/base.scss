@@ -9,6 +9,10 @@
 // Ensure consistent styling across standalone and embedded calculators
 // and prevent unwanted style inheritance from the host page.
 .calculator-container {
+  @supports (color: contrast-color(red)) {
+    --_dc-text-on-accent: contrast-color(#{$color-primary});
+  }
+
   font-size: calc(var(--dc-text-size, 15px) / 0.9375);
   font-family: var(--dc-font-family, "Schibsted Grotesk", sans-serif);
   font-weight: normal;
@@ -94,7 +98,7 @@
 
     &.active {
       background-color: $color-primary;
-      color: $white;
+      color: $text-on-accent;
       font-weight: 600;
       border-color: $color-primary;
     }
