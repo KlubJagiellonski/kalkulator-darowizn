@@ -43,7 +43,7 @@ export function getSteps({ values, setValues, step, skipIncome, result }: StepOp
           ? "Wyznacza limit odliczenia"
           : "Przy ryczałcie limit liczy się od przychodu",
       name: "Dochód",
-      children: <ThirdStep taxRate={result.taxRate} values={values} setValues={setValues} />,
+      children: <ThirdStep taxRate={Array.isArray(result.taxRate) ? result.taxRate[0] : result.taxRate} values={values} setValues={setValues} />,
       isValid: !!values.income,
       isBlock: skipIncome
     },

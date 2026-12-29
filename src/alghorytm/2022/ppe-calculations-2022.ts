@@ -4,9 +4,10 @@ const DONATION_RATE = 0.06
 
 export const calculateForPPE2022 = (
     annualIncome: number,
-    taxRatePercentage: number,
+    taxRates: number | number[],
     donationAmount: number,
-    donationRate: number = DONATION_RATE
+    donationRate: number = DONATION_RATE,
+    threshold?: number
 ): Result => {
     const donationSum = Math.round(
         countDonationForPPE(annualIncome, donationRate)
@@ -18,10 +19,11 @@ export const calculateForPPE2022 = (
     )
 
     const taxDeduction = Math.round(
-        countTax(annualIncome, taxRatePercentage) -
-        countTax(
-            annualIncome - deductibleAmount,
-            taxRatePercentage
+        countTaxDeduction(
+            annualIncome,
+            deductibleAmount,
+            taxRates,
+            threshold
         )
     )
 
@@ -38,9 +40,30 @@ const countDonationForPPE = (
     return donationRate * income
 }
 
-const countTax = (
+const countTaxDeduction = (
     income: number,
-    taxRatePercentage: number
+    deduction: number,
+    taxRates: number | number[],
+    threshold?: number
 ): number => {
-    return (income * taxRatePercentage) / 100
+    if (typeof taxRates === "number") {
+        return (deduction * taxRates) / 100
+    }
+
+    const [firstRate, secondRate] = taxRates
+
+    if (secondRate === undefined || threshold === undefined || income <= 0) {
+        return (deduction * firstRate) / 100
+    }
+
+    const firstPart = Math.min(income, threshold)
+    const secondPart = Math.max(0, income - threshold)
+
+    const firstDeduction = deduction * (firstPart / income)
+    const secondDeduction = deduction * (secondPart / income)
+
+    return (
+        (firstDeduction * firstRate) / 100 +
+        (secondDeduction * secondRate) / 100
+    )
 }

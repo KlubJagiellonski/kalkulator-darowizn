@@ -76,8 +76,7 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
         },
         {
             btn: "Twój przychód",
-            text: "Spółki rozliczające CIT mogą odliczyć darowiznę od dochodu, z limitem 10%. Przy stawce 19% każde odliczone 100 zł to 19 zł niższego podatku.",
-            addText: "Przejdź dalej, by podać roczny dochód firmy."
+            text: "Ryczałt też pozwala odliczyć darowiznę — od przychodu, z limitem 6%. Przy stawce 12% każde odliczone 100 zł to 12 zł niższego podatku. Przejdź dalej, by podać swój przychód.",
         },
         {
             btn: "Dochód firmy",
