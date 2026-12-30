@@ -17,8 +17,6 @@
             color: $text-muted;
             letter-spacing: 0.055em;
             display: none;
-            // display: block;
-
         }
 
         .texts-wrapper {
@@ -30,7 +28,6 @@
         }
 
         .details {
-            // display: none;
             display: block;
             font-size: 0.78125em;
             line-height: 1.5;
@@ -39,28 +36,21 @@
             background-color: transparent;
             padding: 0;
             border: none;
-            outline: none;
         }
 
         .prec {
             font-size: 1.75em;
-            // font-size: 3.5em;
             font-weight: 600;
-            // line-height: 1.03;
             line-height: 1.21;
             letter-spacing: -0.01225em;
             margin: 0;
             padding: 0;
-            // color: $text-primary
             color: $white;
         }
 
         .text-1 {
             font-size: 0.75em;
             line-height: 1.5;
-            // font-size: 0.9375em;
-            // line-height: 1.53;
-            // color: $text-muted;
             color: $text-light-gray;
         }
 
@@ -69,7 +59,6 @@
             line-height: 1.53;
             color: $text-muted;
             padding-top: 10px;
-            // display: block;
             display: none;
 
             span.bold {
@@ -182,7 +171,6 @@
             display: none;
             height: 6px;
             background-color: $color-disabled;
-            // background-color: $warning-color;
             border-radius: 999px;
             margin-top: 10px;
             position: relative;
