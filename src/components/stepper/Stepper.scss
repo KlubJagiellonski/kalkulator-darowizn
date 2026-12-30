@@ -21,17 +21,20 @@
         position: absolute;
         width: 100%;
         top: 0;
+        visibility: visible;
 
         &.l {
           transition: transform 0.5s ease-in-out, opacity 0s ease-in-out 0.5s;
           transform: translate(-100%);
           opacity: 0;
+          visibility: hidden;
         }
 
         &.r {
           transition: transform 0.5s ease-in-out, opacity 0s ease-in-out 0.5s;
           transform: translate(100%);
           opacity: 0;
+          visibility: hidden;
         }
         
         // Let the currently visible text determine the container height.
@@ -52,17 +55,20 @@
         position: absolute;
         width: 100%;
         top: 0;
+        visibility: visible;
 
         &.l {
           transform: translate(-100%);
           opacity: 0;
           transition: transform 0.5s ease-in-out, opacity 0s ease-in-out 0.5s;
+          visibility: hidden;
         }
 
         &.r {
           transform: translate(100%);
           opacity: 0;
           transition: transform 0.5s ease-in-out, opacity 0s ease-in-out 0.5s;
+          visibility: hidden;
         }
 
         &:not(.l, .r) {

@@ -10,8 +10,13 @@ interface AlertProps {
 
 function Alert({ title, text, shortText, show, shortTitle }: AlertProps) {
     return (
-        <div className={`alert-wrapper ${show ? "open" : "close"}`} data-testid="alert">
-            <div className="alert" >
+        <div
+            className={`alert-wrapper ${show ? "open" : "close"}`}
+            data-testid="alert"
+            role={show ? "alert" : undefined}
+            aria-atomic="true"
+        >
+            <div className="alert">
                 <h5 className="alert-title">{title}</h5>
                 <h5 className="alert-title alert-title-short">{shortTitle ?? title}</h5>
                 <p className="alert-text">{text}</p>

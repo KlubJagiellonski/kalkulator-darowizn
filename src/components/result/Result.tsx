@@ -1,5 +1,6 @@
 import { belowCustomMinimum } from "../../utils/donationAmounts"
 import { useElementHeight } from "../../hooks/useElementHeight"
+import { formatInputValue } from "../../utils/formatInputValues"
 import type { Values } from "../../types/type"
 import CheckedResultWho from "./result-who/pit-result/CheckedResultWho"
 import EmptyResult from "./empty-result/EmptyResult"
@@ -76,8 +77,7 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
         },
         {
             btn: "Twój przychód",
-            text: "Spółki rozliczające CIT mogą odliczyć darowiznę od dochodu, z limitem 10%. Przy stawce 19% każde odliczone 100 zł to 19 zł niższego podatku.",
-            addText: "Przejdź dalej, by podać roczny dochód firmy."
+            text: "Ryczałt też pozwala odliczyć darowiznę — od przychodu, z limitem 6%. Przy stawce 12% każde odliczone 100 zł to 12 zł niższego podatku. Przejdź dalej, by podać swój przychód.",
         },
         {
             btn: "Dochód firmy",
@@ -91,6 +91,66 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
         },
     ]
 
+    const statusMessage = (() => {
+        if (step === 1 && !values.pit && !values.cit) return emptyResults[0].text
+
+        if (step === 1 && values.pit) {
+            return "Wybrano rozliczenie jako osoba prywatna. Wybierz formę rozliczenia."
+        }
+
+        if (step === 1 && values.cit) {
+            return "Wybrano rozliczenie jako firma. Wybierz stawkę CIT."
+        }
+
+        if (step === 2 && values.pit && !values.pitType) return emptyResults[1].text
+
+        if (step === 2 && values.pit && values.pitType === "scale") return greenResults[0].text
+
+        if (step === 2 && values.pit && values.pitType === "lumpSum" && !values.lumpSum) {
+            return emptyResults[2].text
+        }
+
+        if (step === 2 && values.pit && values.pitType === "lumpSum" && values.lumpSum) {
+            return greenResults[1].text
+        }
+
+        if (step === 2 && values.pit && values.pitType === "flat19") {
+            return "Wybrano podatek liniowy."
+        }
+
+        if (step === 2 && values.cit && !values.citType) return emptyResults[3].text
+
+        if (step === 2 && values.cit && values.citType === "cit19") return greenResults[2].text
+
+        if (step === 2 && values.cit && values.citType === "cit9") return greenResults[3].text
+
+        if (step === 3 && values.pit && values.pitType === "scale" && !values.income) {
+            return emptyResults[4].text
+        }
+
+        if (step === 3 && values.pit && values.pitType === "lumpSum" && !values.income) {
+            return emptyResults[5].text
+        }
+
+        if (step === 3 && values.cit && !values.income) return emptyResults[6].text
+
+        if (step === 3 && values.income) {
+            return `Twój limit darowizn w 2026 roku wynosi ${formatInputValue(`${result.donationSum}`)} zł. Tyle darowizn możesz przekazać, by każda z nich obniżyła kwotę podatku, który płacisz. Przejdź dalej, by sprawdzić, ile zyskasz dzięki darowiźnie na konkretną kwotę.`
+        }
+
+        if (isBelowMinimum) return emptyResults[7].text
+
+        if (showFinalResult) {
+            if (values.pitType === "flat19") {
+                return `Roczna kwota darowizny wynosi ${formatInputValue(`${result.annualDonation}`)} zł.`
+            }
+
+            return `Realnie zapłacisz ${formatInputValue(`${result.displayedCost}`)} zł z darowizny ${formatInputValue(`${result.annualDonation}`)} zł rocznie. Niższy podatek pokrywa ${formatInputValue(`${result.taxCovered}`)} zł. Kwota odliczenia wynosi ${formatInputValue(`${result.deductibleAmount}`)} zł.`
+        }
+
+        return ""
+    })()
+
     return (
         <div className="result" style={{ height }}>
             <div
@@ -99,108 +159,126 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
             >
                 <EmptyResult {...emptyResults[0]} />
             </div>
+
             <div
                 ref={step == 1 && values.pit ? ref : undefined}
                 className={`result-card result-card-2 ${step == 1 && values.pit ? "active" : ""}`}
             >
                 <CheckedResultWho setStep={setStep} btn="forma rozliczenia" prec={6} />
             </div>
+
             <div
                 ref={step == 1 && values.cit ? ref : undefined}
                 className={`result-card result-card-3 ${step == 1 && values.cit ? "active" : ""}`}
             >
                 <CheckedResultWho setStep={setStep} btn="stawka CIT" prec={10} />
             </div>
+
             <div
                 ref={step == 2 && values.pit && !values.pitType ? ref : undefined}
                 className={`result-card result-card-4 ${step == 2 && values.pit && !values.pitType ? "active" : ""}`}
             >
                 <EmptyResult {...emptyResults[1]} />
             </div>
+
             <div
                 ref={step == 2 && values.pit && values.pitType == "scale" ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.pit && values.pitType == "scale" ? "active" : ""}`}
             >
                 <GreenResult setStep={setStep} {...greenResults[0]} />
             </div>
+
             <div
                 ref={step == 2 && values.pit && values.pitType == "lumpSum" && !values.lumpSum ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.pit && values.pitType == "lumpSum" && !values.lumpSum ? "active" : ""}`}
             >
                 <EmptyResult {...emptyResults[2]} />
             </div>
+
             <div
                 ref={step == 2 && values.pit && values.pitType == "lumpSum" && values.lumpSum ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.pit && values.pitType == "lumpSum" && values.lumpSum ? "active" : ""}`}
             >
                 <GreenResult setStep={setStep} {...greenResults[1]} />
             </div>
+
             <div
                 ref={step == 2 && values.pit && values.pitType === "flat19" ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.pit && values.pitType == "flat19" ? "active" : ""}`}
             >
                 <YellowResult setStep={setStep} />
             </div>
+
             <div
                 ref={step == 2 && values.cit && !values.citType ? ref : undefined}
                 className={`result-card result-card-6 ${step == 2 && values.cit && !values.citType ? "active" : ""}`}
             >
                 <EmptyResult {...emptyResults[3]} />
             </div>
+
             <div
                 ref={step == 2 && values.cit && values.citType == "cit19" ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.cit && values.citType == "cit19" ? "active" : ""}`}
             >
                 <GreenResult setStep={setStep} {...greenResults[2]} />
             </div>
+
             <div
                 ref={step == 2 && values.cit && values.citType == "cit9" ? ref : undefined}
                 className={`result-card result-card-5 ${step == 2 && values.cit && values.citType == "cit9" ? "active" : ""}`}
             >
                 <GreenResult setStep={setStep} {...greenResults[3]} />
             </div>
+
             <div
                 ref={step == 3 && values.pit && values.pitType === "scale" && !values.income ? ref : undefined}
                 className={`result-card result-card-6 ${step == 3 && values.pit && values.pitType === "scale" && !values.income ? "active" : ""}`}
             >
                 <EmptyResult {...emptyResults[4]} />
             </div>
+
             <div
                 ref={step == 3 && values.pit && values.pitType === "scale" && values.income ? ref : undefined}
                 className={`result-card result-card-7 ${step == 3 && values.pit && values.pitType === "scale" && values.income ? "active" : ""}`}
             >
                 <CountResult setStep={setStep} count={result.donationSum} />
             </div>
+
             <div
                 ref={step == 3 && values.pit && values.pitType === "lumpSum" && !values.income ? ref : undefined}
                 className={`result-card result-card-6 ${step == 3 && values.pit && values.pitType === "lumpSum" && !values.income ? "active" : ""}`}
             >
                 <EmptyResult {...emptyResults[5]} />
             </div>
+
             <div
                 ref={step == 3 && values.pit && values.pitType === "lumpSum" && values.income ? ref : undefined}
                 className={`result-card result-card-7 ${step == 3 && values.pit && values.pitType === "lumpSum" && values.income ? "active" : ""}`}
             >
                 <CountResult setStep={setStep} count={result.donationSum} />
             </div>
+
             <div
                 ref={step == 3 && values.cit && !values.income ? ref : undefined}
                 className={`result-card result-card-6 ${step == 3 && values.cit && !values.income ? "active" : ""}`}
-            >
+                >
                 <EmptyResult {...emptyResults[6]} />
             </div>
+
             <div
                 ref={step == 3 && values.cit && values.income ? ref : undefined}
                 className={`result-card result-card-7 ${step == 3 && values.cit && values.income ? "active" : ""}`}
             >
                 <CountResult setStep={setStep} count={result.donationSum} />
             </div>
+
             <div
                 ref={isBelowMinimum ? ref : undefined}
                 className={`result-card result-card-8 ${isBelowMinimum ? "active" : ""}`}
             >
                 <EmptyResult {...emptyResults[7]} />
             </div>
+
             <div
                 ref={showFinalResult ? ref : undefined}
                 className={`result-card result-card-7 ${showFinalResult ? "active" : ""}`}
@@ -208,6 +286,10 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
                 {values.pitType === "flat19"
                     ? <FinisEmptyhResult values={values} annualDonation={result.annualDonation} setOpenDetails={setOpenDetails} />
                     : <FinishResult result={result} donationPerid={values.donationPerid} setOpenDetails={setOpenDetails} />}
+            </div>
+
+            <div className="visually-hidden" role="status" aria-atomic="true">
+                {statusMessage}
             </div>
         </div>
     )

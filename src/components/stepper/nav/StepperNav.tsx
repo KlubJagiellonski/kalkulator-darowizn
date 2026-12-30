@@ -27,19 +27,45 @@ function StepperNav({ step, setStep, values }: StepperNavProps) {
         return 0
     }
 
+    const texts = [
+        "Dalej przejdziesz przyciskiem w panelu obok ↗",
+        "Wybierz formę rozliczenia, żeby przejść dalej",
+        "Wybierz stawkę ryczałtu, żeby przejść dalej",
+        "Odliczenie niedostępne — sprawdź opcje w panelu obok ↗",
+        "Wybierz stawkę CIT, żeby przejść dalej",
+        belowCustomMinimum(values)
+            ? "Popraw kwotę darowizny"
+            : "Wszystko policzone — akcja w panelu obok ↗",
+        "Podaj kwotę, żeby zobaczyć swój limit"
+    ]
+
+    const activeText = text()
+
     return (
         <div className={`btns ${step == 1 ? "hide" : ""}`}>
-            <div className={`btn-box`}>
-                <button disabled={step == 1} className={`button button--ghost button-stepper`} onClick={() => setStep(step - 1)}>← Wstecz</button>
+            <div className="btn-box">
+                <button
+                    disabled={step == 1}
+                    className="button button--ghost button-stepper"
+                    onClick={() => setStep(step - 1)}
+                >
+                    ← Wstecz
+                </button>
             </div>
+
             <div className="texts">
-                <p className={`text text-1 ${text() == 0 ? "active" : ""}`}>Dalej przejdziesz przyciskiem w panelu obok ↗</p>
-                <p className={`text text-2 ${text() == 1 ? "active" : ""}`}>Wybierz formę rozliczenia, żeby przejść dalej</p>
-                <p className={`text text-3 ${text() == 2 ? "active" : ""}`}>Wybierz stawkę ryczałtu, żeby przejść dalej</p>
-                <p className={`text text-4 ${text() == 3 ? "active" : ""}`}>Odliczenie niedostępne — sprawdź opcje w panelu obok ↗</p>
-                <p className={`text text-5 ${text() == 4 ? "active" : ""}`}>Wybierz stawkę CIT, żeby przejść dalej</p>
-                <p className={`text text-6 ${text() == 5 ? "active" : ""}`}>{belowCustomMinimum(values) ? "Popraw kwotę darowizny" : "Wszystko policzone — akcja w panelu obok ↗"}</p>
-                <p className={`text text-6 ${text() == 6 ? "active" : ""}`}>Podaj kwotę, żeby zobaczyć swój limit</p>
+                {texts.map((item, index) => (
+                    <p
+                        key={index}
+                        className={`text text-${index < 5 ? index + 1 : 6} ${activeText === index ? "active" : ""}`}
+                    >
+                        {item}
+                    </p>
+                ))}
+            </div>
+
+            <div className="visually-hidden" role="status" aria-atomic="true">
+                {texts[activeText]}
             </div>
         </div>
     )

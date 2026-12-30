@@ -13,6 +13,11 @@
     border-radius: 16px;
     visibility: hidden;
 
+    .rate-prefix {
+        margin-left: 4px;
+        font-size: 0.8125em;
+    }
+
     .lump-sum-title-wrapper {
         display: flex;
         gap: 8px;

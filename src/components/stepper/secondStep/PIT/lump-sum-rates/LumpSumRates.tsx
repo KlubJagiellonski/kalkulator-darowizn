@@ -1,3 +1,4 @@
+
 import { type Ref } from "react"
 import "./LumpSumRates.scss"
 import type { Values } from "../../../../../types/type"
@@ -12,14 +13,33 @@ interface LumpSumRates {
     setShowHint: (showHint: boolean) => void
 }
 
+interface RateOption {
+    rates: number[]
+    prefix?: string
+    threshold?: number
+}
+
 function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }: LumpSumRates) {
-    const rates = [3, 5.5, 8.5, 12, 14, 15, 17]
+    const rates: RateOption[] = [
+        { rates: [3] },
+        { rates: [5.5] },
+        { rates: [8.5] },
+        { rates: [8.5, 12.5], prefix: "najem", threshold: 100000 },
+        { rates: [12] },
+        { rates: [14] },
+        { rates: [15] },
+        { rates: [17] },
+    ]
+
     const { lumpSum } = values
 
-    const handleClick = (rate: number) => {
+    const handleClick = (option: RateOption) => {
         setValues({
             ...values,
-            lumpSum: rate
+            lumpSum: {
+                rates: option.rates,
+                threshold: option.threshold
+            }
         })
     }
 
@@ -28,13 +48,40 @@ function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }:
             <div ref={ref} className="lump-sum-box">
                 <div className="lump-sum-title-wrapper">
                     <h5 className="title">Twoja stawka ryczałtu</h5>
-                    <Hint active={showHint} setActive={setShowHint} label="informacja o stawce ryczałtu"/>
+                    <Hint
+                        active={showHint}
+                        setActive={setShowHint}
+                        label="informacja o stawce ryczałtu"
+                    />
                 </div>
-                <p className="text">Zależy od rodzaju działalności. Znajdziesz ją w ewidencji przychodów lub u księgowej.</p>
+
+                <p className="text">
+                    Zależy od rodzaju działalności. Znajdziesz ją w ewidencji przychodów lub u księgowej.
+                </p>
+
                 <div className="rates">
-                    {
-                        rates.map(rate => <button aria-pressed={lumpSum === rate} aria-label={`ryczałt ${`${rate}`.replace(".", ",")}%`} onClick={() => { handleClick(rate) }} key={rate} className={`rate button button--chip ${lumpSum === rate ? "active" : ""}`}>{`${rate}`.replace(".", ",")}%</button>)
-                    }
+                    {rates.map(({ rates, prefix, threshold }) => {
+                        const label = `${rates.join("% / ")}%`
+                        const isSelected =
+                            JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) &&
+                            lumpSum?.threshold === threshold
+
+                        return (
+                            <button
+                                aria-pressed={isSelected}
+                                key={`${label}-${prefix ?? ""}`}
+                                aria-label={`ryczałt ${label.replaceAll(".", ",")}${prefix ? ` (${prefix})` : ""}`}
+                                onClick={() => handleClick({ rates, prefix, threshold })}
+                                className={`rate button button--chip ${JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) ? "active" : ""}`}
+                                data-threshold={threshold}
+                            >
+                                {label.replaceAll(".", ",")}
+                                {prefix && (
+                                    <span className="rate-prefix">{prefix}</span>
+                                )}
+                            </button>
+                        )
+                    })}
                 </div>
             </div>
         </div>

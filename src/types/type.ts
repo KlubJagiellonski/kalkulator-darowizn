@@ -22,7 +22,10 @@ export interface Values {
     pitType?: PITType,
     citType?: CITType,
     income?: number,
-    lumpSum?: number
+    lumpSum?: {
+        rates: number[]
+        threshold?: number
+    }
     incomePeriod?: IncomePeriod
     amounts?: DonationAmounts
     customAmountInput?: string

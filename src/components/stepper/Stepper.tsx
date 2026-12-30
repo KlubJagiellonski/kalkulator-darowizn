@@ -1,5 +1,6 @@
 import "./Stepper.scss"
 import { useElementHeight } from "../../hooks/useElementHeight"
+import { useEffect, useRef } from "react"
 
 interface StepperProps {
     items: {
@@ -16,6 +17,15 @@ interface StepperProps {
 
 function Stepper({ items, step, setStep }: StepperProps) {
     const { ref: activeStepRef, height } = useElementHeight<HTMLDivElement>()
+    const activeTitleRef = useRef<HTMLHeadingElement>(null)
+    const previousStep = useRef(step)
+
+    useEffect(() => {
+        if (previousStep.current !== step) {
+            previousStep.current = step
+            activeTitleRef.current?.focus()
+        }
+    }, [step])
 
     const changeStep = (step: number) => {
         setStep(step)
@@ -71,7 +81,12 @@ function Stepper({ items, step, setStep }: StepperProps) {
                 </div>
                 <div className="title-wrapper">
                     {items.map((item, id) =>
-                        <h3 key={id} className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
+                        <h3
+                            key={id}
+                            ref={id + 1 === step ? activeTitleRef : undefined}
+                            tabIndex={id + 1 === step ? -1 : undefined}
+                            className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}
+                        >
                             {item.title}
                         </h3>
                     )}
