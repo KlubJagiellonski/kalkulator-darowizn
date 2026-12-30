@@ -8,6 +8,10 @@
     align-items: center;
     gap: 10px;
 
+    &:focus-within {
+      outline: 3px solid $color-focused;    
+    }
+
     .input {
         padding: 0;
         border: none;
