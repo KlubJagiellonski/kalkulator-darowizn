@@ -28,14 +28,14 @@ function StepperNav({ step, setStep, values }: StepperNavProps) {
     }
 
     const texts = [
-        "Dalej przejdziesz przyciskiem w panelu obok ↗",
+        "Aby przejść dalej, wybierz przycisk „Dalej”",
         "Wybierz formę rozliczenia, żeby przejść dalej",
         "Wybierz stawkę ryczałtu, żeby przejść dalej",
-        "Odliczenie niedostępne — sprawdź opcje w panelu obok ↗",
+        "Odliczenie niedostępne. Możesz wybrać „Zmień formę rozliczenia” albo „Przekaż darowiznę mimo to”",
         "Wybierz stawkę CIT, żeby przejść dalej",
         belowCustomMinimum(values)
             ? "Popraw kwotę darowizny"
-            : "Wszystko policzone — akcja w panelu obok ↗",
+            : "Wszystko policzone",
         "Podaj kwotę, żeby zobaczyć swój limit"
     ]
 
