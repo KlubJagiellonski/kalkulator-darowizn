@@ -61,6 +61,18 @@ it("sets aria-current only on the active step for screen readers when skipping a
     expect(current()).toBe(screen.getByTestId("step-1"))
   })
 
+  it("uses the step label in the accessible name and announces skipped steps", () => {
+    const steps = [
+      items[0],
+      { ...items[1], name: "Rozliczenie" },
+      { ...items[2], name: "Dochód", isBlock: true },
+    ]
+    render(<Stepper items={steps} step={2} setStep={vi.fn()} />)
+
+    expect(screen.getByTestId("step-2")).toHaveAccessibleName("2 · Rozliczenie")
+    expect(screen.getByTestId("step-3")).toHaveAccessibleName("3 · Dochód · Pominięty")
+  })
+
   it("changes step when clicking a dot", async () => {
     const setStep = vi.fn()
 
