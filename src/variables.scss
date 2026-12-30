@@ -6,6 +6,7 @@ $bg-primary: var(--dc-color-background, #F7F6F3);
 $bg-card: var(--dc-color-card, #FFFFFF);
 $border-primary-color: var(--dc-color-border, #C9C6BF);
 $border-primary: 1px solid $border-primary-color;
+$border-control-color: var(--_dc-button-border, #85837E);
 
 $text-secondary: #6E7180;
 $text-muted: #5A5D6B;
@@ -19,6 +20,7 @@ $color-disabled: #E3E1DC;
 $bg-secondary: #F1EFEA;
 
 $border-secondary: 1px solid #E3E1DC;
+$border-control: 1px solid $border-control-color;
 
 $white: #ffffff;
 
