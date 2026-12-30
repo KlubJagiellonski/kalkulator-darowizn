@@ -3,7 +3,7 @@ import { cleanup } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 afterEach(() => {
-  cleanup();
+    cleanup();
 });
 
 export class ResizeObserverMock {
@@ -47,4 +47,13 @@ vi.stubGlobal("ResizeObserver", ResizeObserverMock)
 
 beforeEach(() => {
     ResizeObserverMock.instances = []
+
+    HTMLDialogElement.prototype.showModal = function () {
+        this.setAttribute("open", "")
+    }
+
+    HTMLDialogElement.prototype.close = function () {
+        this.removeAttribute("open")
+        this.dispatchEvent(new Event("close"))
+    }
 })
