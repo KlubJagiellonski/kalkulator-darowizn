@@ -62,13 +62,17 @@ function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }:
                 <div className="rates">
                     {rates.map(({ rates, prefix, threshold }) => {
                         const label = `${rates.join("% / ")}%`
+                        const isSelected =
+                            JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) &&
+                            lumpSum?.threshold === threshold
 
                         return (
                             <button
+                                aria-pressed={isSelected}
                                 key={`${label}-${prefix ?? ""}`}
                                 aria-label={`ryczałt ${label.replaceAll(".", ",")}${prefix ? ` (${prefix})` : ""}`}
                                 onClick={() => handleClick({ rates, prefix, threshold })}
-                                className={`rate button button--chip ${    JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) ? "active" : ""}`}
+                                className={`rate button button--chip ${JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) ? "active" : ""}`}
                                 data-threshold={threshold}
                             >
                                 {label.replaceAll(".", ",")}
