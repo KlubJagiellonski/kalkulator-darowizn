@@ -73,6 +73,37 @@ describe.each([false, true])("tax paths (editor=%s)", editor => {
   })
 })
 
+describe("navigation instructions", () => {
+  it.each(paths)("$path shows the instruction for the current choice", ({ path, donor, form }) => {
+    const { click, next, enterIncome } = calculator(false)
+    const instruction = (text: string) => expect(screen.getAllByRole("status")
+      .some(status => status.textContent === text)).toBe(true)
+    const proceed = "Aby przejść dalej, wybierz przycisk „Dalej”"
+
+    instruction("Wybierz, kto przekazuje darowiznę, żeby przejść dalej")
+    click(donor)
+    instruction(proceed)
+    next()
+    instruction(path.startsWith("CIT") ? "Wybierz stawkę CIT, żeby przejść dalej" : "Wybierz formę rozliczenia, żeby przejść dalej")
+    click(form)
+    if (path === "PIT lump sum") {
+      instruction("Wybierz stawkę ryczałtu, żeby przejść dalej")
+      click(/^ryczałt 8,5%$/)
+    }
+    if (path === "PIT flat") {
+      instruction("Odliczenie niedostępne. Możesz wybrać „Zmień formę rozliczenia” albo „Przekaż darowiznę mimo to”")
+    } else {
+      instruction(proceed)
+      next()
+      instruction("Podaj kwotę, żeby zobaczyć swój limit")
+      enterIncome()
+      instruction(proceed)
+    }
+    next()
+    instruction("Wszystko policzone")
+  })
+})
+
 describe("dependent answers in the editor", () => {
   it.each([
     { donor: /Firma/, form: /CIT 9%/, lump: false, change: /CIT 19%/, cost: "810 zł" },

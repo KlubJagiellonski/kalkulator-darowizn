@@ -76,7 +76,9 @@ it("tracks explicit choices separately from defaults and revalidates custom amou
   const raised = { ...list, custom: { enabled: true, minimum: 30 } }
   rerender(app(list, raised))
   expect(input).toHaveAttribute("aria-invalid", "true")
+  expect(screen.getByText("Popraw kwotę darowizny", { selector: '[role="status"]' })).toBeInTheDocument()
   await user.click(button("Jednorazowo"))
+  expect(screen.getByText("Wszystko policzone", { selector: '[role="status"]' })).toBeInTheDocument()
   expect(button("200 zł")).toHaveClass("active")
   await user.click(button("Co miesiąc"))
   expect(input).toHaveValue("20.50")
