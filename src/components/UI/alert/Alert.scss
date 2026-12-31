@@ -4,10 +4,10 @@
     $duration: 0.5s;
     transform: translate(20%);
     opacity: 0;
-    // Keep the full height until the alert has faded out.
     transition: opacity $duration ease-in-out, transform $duration ease-in-out, max-height 0s $duration allow-discrete;
     max-height: 0;
     overflow: hidden;
+    visibility: hidden;
 
     .alert {
         background-color: $warning-bg;
@@ -52,6 +52,7 @@
         opacity: 1;
         max-height: none;
         transition-delay: 0s;
+        visibility: visible;
     }
 }
 

@@ -27,8 +27,8 @@ function FirstStep({ values, setValues }: ValuesProps) {
                 <p className="title">Kto przekazuje<span> darowiznę</span>?</p>
             </div>
             <div className="who-btns">
-                <button className={`button button--chip btn-who ${pit ? "active" : ""}`} onClick={handlePit}>Osoba Prywatna<span>rozliczam PIT</span></button>
-                <button className={`button button--chip btn-who ${cit ? "active" : ""}`} onClick={handleCit}>Firma<span>rozliczam CIT</span></button>
+                <button className={`button button--chip btn-who ${pit ? "active" : ""}`} aria-pressed={!!pit} onClick={handlePit}>Osoba Prywatna<span>rozliczam PIT</span></button>
+                <button className={`button button--chip btn-who ${cit ? "active" : ""}`} aria-pressed={!!cit} onClick={handleCit}>Firma<span>rozliczam CIT</span></button>
             </div>
         </div>
     )

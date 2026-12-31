@@ -1,4 +1,4 @@
-import { belowCustomMinimum } from "../../utils/donationAmounts"
+import { belowCustomMinimum, donationAmountError, incomeLimitError } from "../../utils/donationAmounts"
 import { useElementHeight } from "../../hooks/useElementHeight"
 import { formatInputValue } from "../../utils/formatInputValues"
 import type { Values } from "../../types/type"
@@ -24,7 +24,22 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
     const { ref, height } = useElementHeight()
 
     const isBelowMinimum = step === 4 && belowCustomMinimum(values)
-    const showFinalResult = step === 4 && !isBelowMinimum
+    const invalidIncome = step >= 3 && values.pitType !== "flat19" && incomeLimitError(values)
+    const invalidDonation = step === 4 && donationAmountError(values)
+    if (invalidIncome || invalidDonation) {
+        const message = isBelowMinimum && !invalidIncome
+            ? "Wpisz kwotę równą minimum lub wyższą albo wybierz jedną z podanych kwot."
+            : "Popraw kwotę, żeby zobaczyć wynik."
+        return (
+            <div className="result" style={{ height }}>
+                <div ref={ref} className="result-card result-card-8 active">
+                    <EmptyResult char="zł" text={message} />
+                </div>
+            </div>
+        )
+    }
+
+    const showFinalResult = step === 4
 
     const emptyResults = [
         {
@@ -63,10 +78,6 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
             char: "zł",
             text: 'Podaj roczny dochód firmy, a policzymy dokładną kwotę darowizn, którą możecie odliczyć w 2026 roku.',
             smallText: "Nigdzie nie zapisujemy tej liczby."
-        },
-        {
-            char: "zł",
-            text: "Wpisz kwotę równą minimum lub wyższą albo wybierz jedną z podanych kwot."
         },
     ]
 
@@ -137,8 +148,6 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
         if (step === 3 && values.income) {
             return `Twój limit darowizn w 2026 roku wynosi ${formatInputValue(`${result.donationSum}`)} zł. Tyle darowizn możesz przekazać, by każda z nich obniżyła kwotę podatku, który płacisz. Przejdź dalej, by sprawdzić, ile zyskasz dzięki darowiźnie na konkretną kwotę.`
         }
-
-        if (isBelowMinimum) return emptyResults[7].text
 
         if (showFinalResult) {
             if (values.pitType === "flat19") {
@@ -270,13 +279,6 @@ function Result({ result, step, values, setStep, setOpenDetails }: ResultProps) 
                 className={`result-card result-card-7 ${step == 3 && values.cit && values.income ? "active" : ""}`}
             >
                 <CountResult setStep={setStep} count={result.donationSum} />
-            </div>
-
-            <div
-                ref={isBelowMinimum ? ref : undefined}
-                className={`result-card result-card-8 ${isBelowMinimum ? "active" : ""}`}
-            >
-                <EmptyResult {...emptyResults[7]} />
             </div>
 
             <div

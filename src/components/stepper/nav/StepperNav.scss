@@ -33,6 +33,7 @@
 
 @include tablet {
     .stepper-wrapper .btns {
+
         &,
         &.hide {
             display: flex;
@@ -67,13 +68,16 @@
                 text-align: right;
                 color: $text-secondary;
                 opacity: 0;
-                transition: opacity 0.3s ease-in-out;
+                transition: opacity 0.3s ease-in-out, visibility 0s ease-in-out 0.3s;
                 pointer-events: none;
+                visibility: hidden;
 
                 &.active {
                     position: relative;
                     opacity: 1;
                     pointer-events: auto;
+                    visibility: visible;
+                    transition: opacity 0.3s ease-in-out;
                 }
             }
         }

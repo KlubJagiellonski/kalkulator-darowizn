@@ -1,6 +1,28 @@
+import { formatInputValue } from "./formatInputValues";
 import type { AmountList, DonationAmounts, Values } from "../types/type";
 
 export const defaultAmounts: AmountList = { options: [200, 500, 1000, 2500], selected: 500 };
+
+const amountCeiling = 100_000_000;
+const formatLimit = (maximum: number) => formatInputValue(maximum.toFixed(2)).replace(".", ",");
+
+export function incomeLimitError({ income, incomePeriod }: Values) {
+  const monthly = incomePeriod === "monthly";
+  const ceiling = amountCeiling / (monthly ? 12 : 1);
+  if (income === undefined || income < ceiling) return undefined;
+  const maximum = (Math.ceil(ceiling * 100) - 1) / 100;
+  return `Maksymalna kwota ${monthly ? "miesięczna" : "roczna"} to ${formatLimit(maximum)} zł.`;
+}
+
+export function donationAmountError(values: Values) {
+  if ((values.donationAmount ?? 0) >= amountCeiling) {
+    return `Maksymalna kwota darowizny to ${formatLimit(amountCeiling - 0.01)} zł.`;
+  }
+  const custom = values.amounts?.[values.donationPerid ?? "once"].custom;
+  if (custom && belowCustomMinimum(values)) {
+    return `Minimalna kwota darowizny to ${formatInputValue(String(custom.minimum))} zł.`;
+  }
+}
 
 export function belowCustomMinimum(values: Values) {
   const custom = values.amounts?.[values.donationPerid ?? "once"].custom;
@@ -14,11 +36,11 @@ function validList(value: unknown): value is AmountList {
     if (!custom || typeof custom !== "object"
       || !("enabled" in custom) || typeof custom.enabled !== "boolean"
       || !("minimum" in custom) || typeof custom.minimum !== "number"
-      || !Number.isInteger(custom.minimum) || custom.minimum < 1 || custom.minimum >= 100000000) return false;
+      || !Number.isInteger(custom.minimum) || custom.minimum < 1 || custom.minimum >= amountCeiling) return false;
   }
   const { options, selected } = value;
   return Array.isArray(options) && options.length >= 2 && options.length <= 6
-    && options.every(amount => Number.isInteger(amount) && amount > 0 && amount < 100000000)
+    && options.every(amount => Number.isInteger(amount) && amount > 0 && amount < amountCeiling)
     && new Set(options).size === options.length && options.includes(selected);
 }
 
