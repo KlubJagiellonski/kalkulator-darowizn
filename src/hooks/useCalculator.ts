@@ -15,7 +15,7 @@ export type CalculatorOptions = {
 }
 
 export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange }: CalculatorOptions) {
-  const [step, setStep] = useState(1)
+  const [{ step, focusHeading }, setNavigation] = useState({ step: 1, focusHeading: false })
   const [answers, storeValues] = useState<Values>(() => {
     const period = previewPeriod ?? "once"
     return {
@@ -37,7 +37,7 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
   if (requestedStep !== lastRequest) {
     setLastRequest(requestedStep)
     if (requestedStep && !(requestedStep === 3 && skipIncome)) {
-      setStep(requestedStep)
+      if (requestedStep !== step) setNavigation({ step: requestedStep, focusHeading: false })
       setOpenDetails(false)
     }
   }
@@ -82,6 +82,7 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
   }
 
   const changeStep = (newStep: number) => {
+    const setStep = (step: number) => setNavigation({ step, focusHeading: true })
     if (preview) {
       setStep(skipIncome && newStep === 3 ? 2 : newStep)
     } else if (step > newStep) {
@@ -91,5 +92,5 @@ export function useCalculator({ preview, amounts, previewPeriod, onPeriodChange 
     }
   }
 
-  return { step, values, setValues, changeStep, skipIncome, openDetails, setOpenDetails }
+  return { step, focusHeading, values, setValues, changeStep, skipIncome, openDetails, setOpenDetails }
 }

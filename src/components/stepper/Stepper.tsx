@@ -12,10 +12,11 @@ interface StepperProps {
         isBlock?: boolean
     }[],
     step: number,
+    focusHeading?: boolean,
     setStep: (step: number) => void
 }
 
-function Stepper({ items, step, setStep }: StepperProps) {
+function Stepper({ items, step, focusHeading = true, setStep }: StepperProps) {
     const { ref: activeStepRef, height } = useElementHeight<HTMLDivElement>()
     const activeTitleRef = useRef<HTMLHeadingElement>(null)
     const previousStep = useRef(step)
@@ -23,9 +24,9 @@ function Stepper({ items, step, setStep }: StepperProps) {
     useEffect(() => {
         if (previousStep.current !== step) {
             previousStep.current = step
-            activeTitleRef.current?.focus()
+            if (focusHeading) activeTitleRef.current?.focus()
         }
-    }, [step])
+    }, [step, focusHeading])
 
     const changeStep = (step: number) => {
         setStep(step)
