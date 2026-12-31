@@ -21,10 +21,12 @@ interface RateOption {
 
 function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }: LumpSumRates) {
     const rates: RateOption[] = [
+        { rates: [2] },
         { rates: [3] },
         { rates: [5.5] },
         { rates: [8.5] },
         { rates: [8.5, 12.5], prefix: "najem", threshold: 100000 },
+        { rates: [10] },
         { rates: [12] },
         { rates: [14] },
         { rates: [15] },
