@@ -31,7 +31,7 @@ function App({
           <div className='header-box'>
             <div className='header-text'>
               {foundationName && <p className='company-name'>{foundationName}</p>}
-              <h1>{headerTitle}</h1>
+              <h2>{headerTitle}</h2>
               <p className='text'>{headerDescription}</p>
             </div>
             <p className='header-year'>

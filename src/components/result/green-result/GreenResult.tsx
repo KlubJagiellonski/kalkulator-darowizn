@@ -11,7 +11,7 @@ function GreenResult({ setStep, text, btn, addText }: GreenResultProps) {
     return (
         <div className="green-result">
             <p className="tag">MOŻESZ ODLICZYĆ</p>
-            <h5 className="info">Świetnie!</h5>
+            <p className="info">Świetnie!</p>
             <p className="text text-1">{text}{addText && <span> {addText}</span>}</p>
             <button onClick={() => { setStep(3) }} className="button button--primary button-next">Dalej: {btn} →</button>
         </div>

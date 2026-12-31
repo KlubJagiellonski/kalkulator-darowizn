@@ -85,6 +85,7 @@ function Stepper({ items, step, setStep }: StepperProps) {
                             key={id}
                             ref={id + 1 === step ? activeTitleRef : undefined}
                             tabIndex={id + 1 === step ? -1 : undefined}
+                            aria-hidden={id + 1 !== step}
                             className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}
                         >
                             {item.title}
@@ -93,7 +94,7 @@ function Stepper({ items, step, setStep }: StepperProps) {
                 </div>
                 <div className="subtitle-wrapper">
                     {items.map((item, id) =>
-                        <p key={id} className={`subtitle ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
+                        <p key={id} aria-hidden={id + 1 !== step} className={`subtitle ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
                             {item.subtitle}
                         </p>
                     )}

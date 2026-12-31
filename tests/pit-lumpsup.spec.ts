@@ -112,8 +112,8 @@ test.describe("the user selects the lumsum", () => {
       await page.getByPlaceholder("np. 96 000").fill(`${income}`);
 
       await expect(
-        page.getByRole("heading", { name: `${price}` })
-      ).toBeVisible();
+        page.locator(".result-card.active .prec")
+      ).toHaveText(`${price} zł`);
 
       await page.getByRole("button", { name: /Dalej: kwota darowizny/i }).click();
 
@@ -131,8 +131,8 @@ test.describe("the user selects the lumsum", () => {
       }
 
       await expect(
-        page.getByRole("heading", { level: 2, name: `${realCount} zł` })
-      ).toBeVisible();
+        page.locator(".result-card.active .prec")
+      ).toHaveText(`${realCount} zł`);
 
       await expect(
         page.getByRole("paragraph").filter({

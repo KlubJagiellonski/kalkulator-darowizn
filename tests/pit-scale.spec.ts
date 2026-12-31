@@ -67,7 +67,7 @@ test.describe("the user selects the pit scale", () => {
     test(testName, async ({ page }) => {
       await page.getByPlaceholder("np. 96 000").fill(`${income}`);
 
-      await expect(page.getByRole('heading', { name: `${price}` })).toBeVisible()
+      await expect(page.locator(".result-card.active .prec")).toHaveText(`${price} zł`)
 
       await page.getByRole("button", { name: /Dalej: kwota darowizny/i }).click();
 
@@ -81,7 +81,7 @@ test.describe("the user selects the pit scale", () => {
         await page.getByPlaceholder("własna kwota").fill(`${donation}`);
       }
 
-      await expect(page.getByRole("heading", { level: 2, name: `${realCount} zł` })).toBeVisible();
+      await expect(page.locator(".result-card.active .prec")).toHaveText(`${realCount} zł`);
       await expect(page.getByText(`${tax} zł`, { exact: true })).toBeVisible();
       await expect(page.getByRole("paragraph").filter({ hasText: new RegExp(`^${prec}%$`) })).toBeVisible();
       await expect(page.getByRole('paragraph').filter({ hasText: `${limit}%` })).toBeVisible();

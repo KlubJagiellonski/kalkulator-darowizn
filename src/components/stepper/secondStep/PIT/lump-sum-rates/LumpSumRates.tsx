@@ -47,7 +47,7 @@ function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }:
         <div className={`lump-sum-rates ${isOpen ? "open" : "close"}`}>
             <div ref={ref} className="lump-sum-box">
                 <div className="lump-sum-title-wrapper">
-                    <h5 className="title">Twoja stawka ryczałtu</h5>
+                    <h4 className="title">Twoja stawka ryczałtu</h4>
                     <Hint
                         active={showHint}
                         setActive={setShowHint}
