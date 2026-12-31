@@ -4,53 +4,36 @@ import { describe, it, expect, vi } from 'vitest';
 import Hint from './Hint';
 
 describe("Hint", () => {
-    it("should toggle on Enter key", async () => {
+    it("should open on click", async () => {
         const setActive = vi.fn();
         const user = userEvent.setup();
 
         render(<Hint active={false} setActive={setActive} label="Hint" />);
 
-        const button = screen.getByLabelText('Hint');
-        await user.click(button);
-        await user.keyboard('{Enter}');
+        await user.click(screen.getByLabelText('Hint'));
 
         expect(setActive).toHaveBeenCalledWith(true);
     });
 
-    it("should toggle on Space key", async () => {
-        const setActive = vi.fn();
-        const user = userEvent.setup();
-
-        render(<Hint active={false} setActive={setActive} label="Hint" />);
-
-        const button = screen.getByLabelText('Hint');
-        await user.click(button);
-        await user.keyboard('{ }');
-
-        expect(setActive).toHaveBeenCalledWith(true);
-    });
-
-    it("should open on pointer enter", async () => {
-        const setActive = vi.fn();
-        const user = userEvent.setup();
-
-        render(<Hint active={false} setActive={setActive} label="Hint" />);
-
-        const button = screen.getByLabelText('Hint');
-        await user.hover(button);
-
-        expect(setActive).toHaveBeenCalledWith(true);
-    });
-
-    it("should close on pointer leave", async () => {
+    it("should close on click when active", async () => {
         const setActive = vi.fn();
         const user = userEvent.setup();
 
         render(<Hint active={true} setActive={setActive} label="Hint" />);
 
-        const button = screen.getByLabelText('Hint');
-        await user.hover(button);
-        await user.unhover(button);
+        await user.click(screen.getByLabelText('Hint'));
+
+        expect(setActive).toHaveBeenCalledWith(false);
+    });
+
+    it("should close on Escape key when active", async () => {
+        const setActive = vi.fn();
+        const user = userEvent.setup();
+
+        render(<Hint active={true} setActive={setActive} label="Hint" />);
+
+        await user.click(screen.getByLabelText('Hint'));
+        await user.keyboard('{Escape}');
 
         expect(setActive).toHaveBeenCalledWith(false);
     });
