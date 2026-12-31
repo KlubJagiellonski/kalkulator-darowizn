@@ -1,3 +1,4 @@
+
 import { test, expect } from "@playwright/test";
 
 test.describe("the user selects the pit scale", () => {
@@ -17,8 +18,7 @@ test.describe("the user selects the pit scale", () => {
     await page.getByRole("button", { name: /Dalej: Twoje dochody/i }).click();
 
     await expect(page.getByText("Krok 3 z 4")).toBeVisible();
-
-  })
+  });
 
   const data = [
     {
@@ -61,30 +61,94 @@ test.describe("the user selects the pit scale", () => {
       prec: 32,
       limit: 7
     },
-  ]
+  ];
 
   for (const { testName, donation, income, price, realCount, tax, prec, limit } of data) {
     test(testName, async ({ page }) => {
       await page.getByPlaceholder("np. 96 000").fill(`${income}`);
 
-      await expect(page.locator(".result-card.active .prec")).toHaveText(`${price} zł`)
+      await expect(page.locator(".result-card.active .prec")).toHaveText(`${price} zł`);
 
       await page.getByRole("button", { name: /Dalej: kwota darowizny/i }).click();
 
       await expect(page.getByText("Krok 4 z 4")).toBeVisible();
 
-      const donationBtn = page.getByRole("button", { name: `${donation} zł`, exact: true })
+      const donationBtn = page.getByRole("button", {
+        name: `${donation} zł`,
+        exact: true
+      });
 
       if (await donationBtn.count() > 0) {
-        await donationBtn.click()
+        await donationBtn.click();
       } else {
         await page.getByPlaceholder("własna kwota").fill(`${donation}`);
       }
 
       await expect(page.locator(".result-card.active .prec")).toHaveText(`${realCount} zł`);
       await expect(page.getByText(`${tax} zł`, { exact: true })).toBeVisible();
-      await expect(page.getByRole("paragraph").filter({ hasText: new RegExp(`^${prec}%$`) })).toBeVisible();
-      await expect(page.getByRole('paragraph').filter({ hasText: `${limit}%` })).toBeVisible();
-    })
+
+      await expect(
+        page.getByRole("paragraph").filter({
+          hasText: new RegExp(`^${prec}%$`)
+        })
+      ).toBeVisible();
+
+      await expect(
+        page.getByRole("paragraph").filter({ hasText: `${limit}%` })
+      ).toBeVisible();
+    });
   }
-})
+
+  const zusData = [
+    {
+      testName: "deducts ZUS contributions and changes tax rate from 32% to 12%",
+      income: 130000,
+      zus: 20000,
+      donation: 1000,
+      expectedTaxRate: 12,
+    },
+    {
+      testName: "deducts ZUS contributions but remains in the 32% tax bracket",
+      income: 150000,
+      zus: 10000,
+      donation: 1000,
+      expectedTaxRate: 32,
+    },
+    {
+      testName: "keeps the 12% tax rate after deducting ZUS contributions",
+      income: 12700,
+      zus: 10000,
+      donation: 500,
+      expectedTaxRate: 12,
+    },
+  ];
+
+  for (const { testName, income, zus, donation, expectedTaxRate } of zusData) {
+    test(testName, async ({ page }) => {
+      await page.getByPlaceholder("np. 96 000").fill(`${income}`);
+
+      await page.getByPlaceholder("np. 17 823").fill(`${zus}`);
+
+      await page.getByRole("button", { name: /Dalej: kwota darowizny/i }).click();
+
+      await expect(page.getByText("Krok 4 z 4")).toBeVisible();
+
+      const donationBtn = page.getByRole("button", {
+        name: `${donation} zł`,
+        exact: true
+      });
+
+      if (await donationBtn.count() > 0) {
+        await donationBtn.click();
+      } else {
+        await page.getByPlaceholder("własna kwota").fill(`${donation}`);
+      }
+
+      await expect(
+        page.getByRole("paragraph").filter({
+          hasText: new RegExp(`^${expectedTaxRate}%$`)
+        })
+      ).toBeVisible();
+    });
+  }
+});

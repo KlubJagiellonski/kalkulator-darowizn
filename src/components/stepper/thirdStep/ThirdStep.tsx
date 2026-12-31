@@ -12,6 +12,9 @@ function ThirdStep({ values, setValues, taxRate }: ValuesProps & { taxRate: numb
                     setValues={setValues}
                     values={values}
                     taxRate={taxRate}
+                    showSocialSecurityInput
+                    socialSecurityTextEmpty="Podaj kwotę zapłaconych składek na ubezpieczenia społeczne."
+                    socialSecurityText="Składki zostaną uwzględnione przy obliczaniu podatku."
                     info="Potrzebny wyłącznie do wyliczenia stawki i limitu 6%."
                     textEmpty="Kwota brutto, przed odliczeniem składek."
                     text="Twoja stawka podatku:" />
