@@ -1,4 +1,4 @@
-import { belowCustomMinimum, defaultAmounts } from "../../../../utils/donationAmounts"
+import { donationAmountError, defaultAmounts } from "../../../../utils/donationAmounts"
 import type { ValuesProps } from "../../../../types/type"
 import { formatInputValue } from "../../../../utils/formatInputValues"
 import Input from "../../../UI/input/Input"
@@ -16,6 +16,8 @@ function LastStep({ values, setValues, annualDonation, donationSum }: LastStepPr
     const { options: prices, selected, custom } = values.amounts?.[values.donationPerid ?? "once"] ?? defaultAmounts
 
     const { donationAmount, donationPerid } = values
+
+    const error = donationAmountError(values)
 
     const aboveLimit = Math.max(
         0,
@@ -43,10 +45,6 @@ function LastStep({ values, setValues, annualDonation, donationSum }: LastStepPr
         if (sanitized.includes(".")) {
             const [integer, decimal] = sanitized.split(".")
             sanitized = `${integer}.${decimal.slice(0, 2)}`
-        }
-
-        if ((Number(sanitized) >= 100000000)) {
-            return
         }
 
         setValues({
@@ -92,7 +90,7 @@ function LastStep({ values, setValues, annualDonation, donationSum }: LastStepPr
                 < Alert
                     shortText="Przy PIT liniowym pokazujemy pełny koszt. Wsparcie nadal ma sens."
                     shortTitle="Darowizna nie obniży Twojego podatku"
-                    show={!!aboveLimit && !belowCustomMinimum(values)}
+                    show={!!aboveLimit && !error}
                     title={`Przy PIT liniowym darowizna nie obniża podatku`}
                     text={`Pokazujemy pełny koszt. Wsparcie nadal ma sens — tylko bez korzyści podatkowej.`}
                 />
@@ -110,9 +108,7 @@ function LastStep({ values, setValues, annualDonation, donationSum }: LastStepPr
                             value={values.customAmountInput ?? ""}
                             placeholder="własna kwota"
                             prefix="zł"
-                            error={custom && belowCustomMinimum(values)
-                                ? `Minimalna kwota darowizny to ${formatAmount(custom.minimum)} zł.`
-                                : undefined}
+                            error={error}
                         />
                     </div>
                 )}
@@ -121,7 +117,7 @@ function LastStep({ values, setValues, annualDonation, donationSum }: LastStepPr
                 donationSum !== undefined &&
                 < Alert
                     shortText="Nadwyżka trafi do organizacji, ale nie obniży podatku."
-                    show={!!aboveLimit && !belowCustomMinimum(values)}
+                    show={!!aboveLimit && !error}
                     title={`Powyżej limitu odliczenia o ${formatAmount(aboveLimit)} zł`}
                     text={`Odliczysz maksymalnie ${formatInputValue(`${donationSum}`)} zł rocznie. Nadwyżka nadal trafia do organizacji — po prostu nie obniża podatku.`}
                 />

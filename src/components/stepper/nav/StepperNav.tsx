@@ -1,5 +1,5 @@
 import type { Values } from "../../../types/type"
-import { belowCustomMinimum } from "../../../utils/donationAmounts"
+import { donationAmountError, incomeLimitError } from "../../../utils/donationAmounts"
 import "./StepperNav.scss"
 
 interface StepperNavProps {
@@ -20,7 +20,7 @@ function StepperNav({ step, setStep, values }: StepperNavProps) {
             return 4
         } else if (step == 4) {
             return 5
-        } else if (step == 3 && !values.income) {
+        } else if (step == 3 && (!values.income || incomeLimitError(values))) {
             return 6
         }
 
@@ -33,10 +33,10 @@ function StepperNav({ step, setStep, values }: StepperNavProps) {
         "Wybierz stawkę ryczałtu, żeby przejść dalej",
         "Odliczenie niedostępne — sprawdź opcje w panelu obok ↗",
         "Wybierz stawkę CIT, żeby przejść dalej",
-        belowCustomMinimum(values)
+        donationAmountError(values)
             ? "Popraw kwotę darowizny"
             : "Wszystko policzone — akcja w panelu obok ↗",
-        "Podaj kwotę, żeby zobaczyć swój limit"
+        incomeLimitError(values) ? "Popraw kwotę, żeby zobaczyć swój limit" : "Podaj kwotę, żeby zobaczyć swój limit"
     ]
 
     const activeText = text()
