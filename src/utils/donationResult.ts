@@ -18,6 +18,11 @@ export function calculateDonation(values: Values) {
         income * (values.incomePeriod === "monthly" ? 12 : 1)
     )
 
+    const annualSocialSecurityContributions = roundMoney(
+        (values.socialSecurityContributions ?? 0) *
+        (values.incomePeriod === "monthly" ? 12 : 1)
+    )
+
     const annualDonation = roundMoney(
         donationAmount * (values.donationPerid === "monthly" ? 12 : 1)
     )
@@ -47,16 +52,15 @@ export function calculateDonation(values: Values) {
 
             return {
                 taxRate: Array.isArray(taxRates)
-                        ? taxRates.join("% / ")
-                        : taxRates,
+                    ? taxRates.join("% / ")
+                    : taxRates,
                 taxRates: Array.isArray(taxRates) ? taxRates : undefined,
                 taxThreshold: threshold,
                 taxLabel: "Stawka ryczałtu",
-                taxForm: `ryczałt ${
-                    Array.isArray(taxRates)
-                        ? taxRates.join("% / ")
-                        : taxRates
-                }%`,
+                taxForm: `ryczałt ${Array.isArray(taxRates)
+                    ? taxRates.join("% / ")
+                    : taxRates
+                    }%`,
                 ...calculateForPPE2022(
                     annualIncome,
                     taxRates,
@@ -68,13 +72,22 @@ export function calculateDonation(values: Values) {
         }
 
         if (pitType === "scale") {
+            const taxableIncome = Math.max(
+                0,
+                annualIncome - annualSocialSecurityContributions
+            )
+
             return {
-                taxRate: annualIncome > 120000 ? 32 : 12,
+                taxRate: taxableIncome > 120000 ? 32 : 12,
                 taxRates: undefined,
                 taxThreshold: undefined,
                 taxLabel: "Stawka podatku",
                 taxForm: "skala podatkowa",
-                ...calculateForPIT2022(annualIncome, annualDonation),
+                ...calculateForPIT2022(
+                    annualIncome,
+                    annualSocialSecurityContributions,
+                    annualDonation
+                ),
             }
         }
 

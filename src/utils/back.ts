@@ -8,7 +8,7 @@ interface Back extends ValuesProps {
 
 export const back = ({ step, setStep, setValues, values }: Back) => {
     let newStep = step
-    if(values.pitType === "flat19" && values.pit && step === 3){
+    if (values.pitType === "flat19" && values.pit && step === 3) {
         newStep = 2
     }
 
@@ -25,6 +25,7 @@ export const back = ({ step, setStep, setValues, values }: Back) => {
             citType: undefined,
             pitType: undefined,
             income: undefined,
+            socialSecurityContributions: undefined,
             incomePeriod: "yearly",
             lumpSum: undefined
         })
@@ -32,6 +33,7 @@ export const back = ({ step, setStep, setValues, values }: Back) => {
         setValues({
             ...resetDonation,
             income: undefined,
+            socialSecurityContributions: undefined,
             incomePeriod: "yearly"
         })
     } else if (newStep === 3) {
