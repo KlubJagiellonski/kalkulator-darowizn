@@ -56,8 +56,10 @@ it("sets aria-current only on the active step for screen readers when skipping a
 
     expect(current()).toBe(screen.getByTestId("step-1"))
     rerender(view(3))
+    expect(screen.getByRole("heading", { name: "Trzeci krok" })).toHaveFocus()
     expect(current()).toBe(screen.getByTestId("step-3"))
     rerender(view(1))
+    expect(screen.getByRole("heading", { name: "Pierwszy krok" })).toHaveFocus()
     expect(current()).toBe(screen.getByTestId("step-1"))
   })
 
