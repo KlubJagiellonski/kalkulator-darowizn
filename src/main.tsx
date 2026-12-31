@@ -5,6 +5,7 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <h1 className="visually-hidden">Kalkulator darowizn</h1>
     <App />
   </StrictMode>,
 )

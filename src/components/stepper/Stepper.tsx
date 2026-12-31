@@ -71,14 +71,14 @@ function Stepper({ items, step, setStep }: StepperProps) {
                 </div>
                 <div className="title-wrapper">
                     {items.map((item, id) =>
-                        <h3 key={id} className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
+                        <h3 key={id} aria-hidden={id + 1 !== step} className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
                             {item.title}
                         </h3>
                     )}
                 </div>
                 <div className="subtitle-wrapper">
                     {items.map((item, id) =>
-                        <p key={id} className={`subtitle ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
+                        <p key={id} aria-hidden={id + 1 !== step} className={`subtitle ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
                             {item.subtitle}
                         </p>
                     )}

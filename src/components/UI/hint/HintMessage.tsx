@@ -9,9 +9,9 @@ interface HintMessageProps {
 
 function HintMessage({ title, text, open, className }: HintMessageProps) {
     return (
-        <div data-testid="hint-message" className={`hint-message-wrapper ${className} ${open ? "open" : "close"}`}>
+        <div data-testid="hint-message" aria-hidden={!open} className={`hint-message-wrapper ${className} ${open ? "open" : "close"}`}>
             <div className="hint-message">
-                <h5 className="title">{title}</h5>
+                <p className="title">{title}</p>
                 <p className="text-hint">{text}</p>
             </div>
         </div>

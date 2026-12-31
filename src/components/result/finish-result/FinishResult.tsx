@@ -30,9 +30,9 @@ function FinishResult({ result, donationPerid, setOpenDetails }: FinishResultPro
                         Realnie zapłacisz
                     </p>
 
-                    <h2 className="prec">
+                    <p className="prec">
                         {formatInputValue(`${displayedCost}`)} zł
-                    </h2>
+                    </p>
                 </div>
 
                 <button className="details" onClick={() => { setOpenDetails(true) }}>

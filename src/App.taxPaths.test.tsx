@@ -28,7 +28,7 @@ function calculator(editor = true) {
   const income = () => screen.getByPlaceholderText("np. 96 000")
   const enterIncome = (value = "96000") => fireEvent.change(income(), { target: { value } })
   const checkCost = (cost: string) => {
-    expect(result().getByRole("heading", { level: 2 })).toHaveTextContent(cost)
+    expect(result().getByText(/zł/, { selector: ".prec" })).toHaveTextContent(cost)
     expect(screen.getByRole("button", { name: "1000 zł" })).toHaveClass("active")
   }
   return { click, next, go, jump, income, enterIncome, checkCost, onChange, result }
@@ -146,7 +146,7 @@ describe("consistent results across tax paths", () => {
     if (lump) click(/^ryczałt 12%$/)
     jump(3)
     enterIncome(income)
-    const limit = result().getByRole("heading", { level: 2 }).textContent
+    const limit = result().getByText(/zł/, { selector: ".prec" }).textContent
     jump(4)
     fireEvent.change(screen.getByLabelText("Kwota darowizny w złotych"), { target: { value: "30000" } })
     const deduction = result().getByText("Kwota odliczenia").nextElementSibling
@@ -170,10 +170,10 @@ describe("consistent results across tax paths", () => {
     jump(4)
     const input = screen.getByLabelText("Kwota darowizny w złotych")
     fireEvent.change(input, { target: { value: "1200" } })
-    const cost = result().getByRole("heading", { level: 2 }).textContent
+    const cost = result().getByText(/zł/, { selector: ".prec" }).textContent
     click(/^Co miesiąc$/)
     fireEvent.change(input, { target: { value: "100" } })
-    expect(result().getByRole("heading", { level: 2 }).textContent).toBe(cost)
+    expect(result().getByText(/zł/, { selector: ".prec" }).textContent).toBe(cost)
   })
 
   it("displays the same scale rate for equivalent yearly and monthly income", () => {
@@ -219,7 +219,7 @@ describe("annual amounts in the result and details", () => {
   jump(4)
   click(/^Co miesiąc$/)
   fireEvent.change(screen.getByLabelText("Kwota darowizny w złotych"), { target: { value: "100" } })
-  expect(result().getByRole("heading", { level: 2 }).textContent).toBe(cost)
+  expect(result().getByText(/zł/, { selector: ".prec" }).textContent).toBe(cost)
   click(/Szczegóły wyliczenia/)
   const equation = screen.getByText(/zł darowizny −/)
   expect(equation).toHaveTextContent("1 200 zł darowizny")
