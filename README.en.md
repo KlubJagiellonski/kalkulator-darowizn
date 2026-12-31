@@ -194,61 +194,60 @@ Z = 0.09 × Y (for CIT "small taxpayers", below EUR 1,200,000, according to the 
 
 ***small taxpayer*** - means a taxpayer whose sales revenue (including the amount of VAT due) did not exceed in the previous tax year the PLN equivalent of EUR 1,200,000; amounts expressed in euros are converted according to the average EUR exchange rate announced by the National Bank of Poland on the first business day of October of the preceding tax year, rounded to the nearest PLN 1,000; sources: https://www.podatki.gov.pl/cit/stawki-podatkowe/, https://www.podatki.gov.pl/cit/ulgi-i-odliczenia/darowizny/darowizny-cit-na-ppp/, https://ksiegowosc.infor.pl/podatki/cit/cit/podatnicy-i-zakres-opodatkowania/4703385,Limity-przychodow-uprawniajace-do-9-stawki-CIT-w-2021-r.html
 
+
 ### PIT
 
-Y = 0.06 × X (6% of income possible to deduct, however only if (X-Y) >= 30000, i.e. the tax-free amount)
+Y = 0.06 × X (6% of income can be deducted, provided that (X-Y) >= 30000, i.e. the tax-free allowance)  
+= 0 (if the income does not exceed the tax-free allowance, the deduction does not reduce the tax)
 
-= 0 (in the case when income does not exceed the tax-free amount, deduction does not make sense)
+**Note:** X represents income before deducting social security contributions (ZUS). For taxpayers using the progressive tax scale, social security contributions (S) are deducted from income before determining the taxable base and applicable tax rate.
 
-Amount of PIT (without donation): (variable Z1)
+P = X - S (taxable base after deducting social security contributions)
 
-if X [income, here treated as the tax base] is
+PIT amount (without donation): (variable Z1)  
+if P [income reduced by social security contributions, treated as the taxable base] is  
+<= 30000 PLN: Z1 = 0  
+30,001 – 120,000 PLN: Z1 = 0.12 × P - KW1  
+120,001 PLN and above: Z1 = 0.32 × P + 10800 PLN
 
-<= PLN 30,000: Z1 = 0
+PIT amount (with donation deduction): (variable Z2)  
+if P-Y [taxable base reduced by the donation] is:  
+<= 30000 PLN: Z2 = 0  
+30,001 – 120,000 PLN: Z2 = 0.12 × (P-Y) - KW1  
+120,001 PLN and above: Z2 = 0.32 × (P-Y) + 10800 PLN
 
-PLN 30,001 – 120,000: Z1 = 0.12 × X - KW1
+***Where:***  
+KW1 = 3600 PLN (tax reduction resulting from the tax-free allowance of 30,000 PLN)  
+S = annual amount of social security contributions (ZUS)
 
-PLN 120,001 and more: Z1 = 0.32 × X + PLN 10,800
+***Notes:***  
+(12% tax rate up to 120,000 PLN of taxable income, and 32% on the excess above this amount)  
+1 PLN – 30,000 PLN – the tax-free allowance is 30,000 PLN;  
+30,001 PLN – 120,000 PLN – the tax rate is 12%;  
+above 120,000 PLN – the tax rate is 32% on the excess above 120,000 PLN;  
+social security contributions reduce income before determining the taxable base and applicable tax rate;  
+the donation deduction limit (6%) is calculated based on income before deducting social security contributions.
 
-Amount of PIT (with donation deduction): (variable Z2)
-
-if X-Y [income minus donation] is:
-
-<= PLN 30,000: Z2 = 0
-
-PLN 8,001 – 13,000: Z2 = 0.17 × (X-Y) - KW1
-
-PLN 13,001 – 85,528: Z2 = 0.17 × (X-Y) - PLN 525.12
-
-PLN 85,529 – 127,000: Z2 = 0.17 × 85,528 + 0.32(X-Y-85,528) - KW2
-
-PLN 127,001 and more: Z2 = 0.17 × 85,528 + 0.32(X-Y-85,528)
-
-***where:*** tax-free amount 1: KW1 = PLN 1,360 - (PLN 834.88 × (X-Y-PLN 8,000) ÷ PLN 5,000)
-
-tax-free amount 2: KW2 = PLN 525.12 - (PLN 525.12 × (X-Y-PLN 85,528) ÷ PLN 41,472)
-
-***Notes:*** (17% tax up to PLN 85,528 of income, and above this amount - 32%)
-
-PLN 1 – 8,000 – the tax-free amount is PLN 8,000;
-
-PLN 8,000 – 13,000 – the tax-free amount is the result of the following equation: PLN 1,360 – [PLN 834.88 × (tax base – PLN 8,000) ÷ PLN 5,000];
-
-PLN 13,000 – 85,528 – the tax-free amount is PLN 525.12;
-
-PLN 85,528 – 127,000 – the tax-free amount is the result of the following equation: PLN 525.12 – [PLN 525.12 × (tax base – PLN 85,528) ÷ PLN 41,472];
-
-from PLN 127,000 – there is no tax-free amount.
+The calculator does not take into account other tax reliefs and deductions, such as IKZE contributions, or donations made earlier in the same tax year. These may affect the actual amount of tax due and the available deduction.
 
 ***Sources:*** https://poradnikprzedsiebiorcy.pl/-jak-obliczyc-podatek-dochodowy, https://poradnikprzedsiebiorcy.pl/-nowa-skala-podatkowa-od-2020-roku-obnizka-do-17
+
 
 ### Flat-rate PIT
 
 Taxpayers settling their taxes according to the flat-rate PIT tax rate are generally not entitled to deduct donations from income.
 
+
 ### Lump-sum tax
 
-In the case of PIT taxpayers taxed under the lump-sum scheme: you have the right to deduct donations from the tax base in the amount of 6% of income. To calculate the maximum amount of donations that you can deduct, multiply your annual income by 6%. If you want to find out how much less tax you will pay - multiply the amount of donations by your lump-sum tax rate.
+Taxpayers using the lump-sum tax scheme (ryczałt) can deduct donations from their revenue, up to 6% of their annual revenue. To calculate the maximum deductible donation amount, multiply your annual revenue by 6%. To estimate how much less tax you will pay, multiply the deductible donation amount by the applicable lump-sum tax rate.
+
+Private rental income is subject to two lump-sum tax rates:
+- 8.5% – on revenue up to PLN 100,000;
+- 12.5% – on the excess revenue above PLN 100,000.
+
+The calculator provides a separate option, "8.5% / 12.5% (private rental)", which takes both tax rates into account when calculating the tax reduction resulting from the donation deduction.
+
 
 ***Do you see an error? Write to us:**
 
