@@ -16,8 +16,8 @@ function Toggle({position, setPosition, firstItem, secondItem}: ToggleProps) {
     return (
         <div className={`toggle-wrapper ${position}`}>
             <div className="toggle-cover"></div>
-            <button className="toggle-item toggle-item-1" onClick={()=>{handleClick("first")}}>{firstItem}</button>
-            <button className="toggle-item toggle-item-2" onClick={()=>{handleClick("second")}}>{secondItem}</button>
+            <button aria-pressed={position == "first"} className="toggle-item toggle-item-1" onClick={()=>{handleClick("first")}}>{firstItem}</button>
+            <button aria-pressed={position == "second"} className="toggle-item toggle-item-2" onClick={()=>{handleClick("second")}}>{secondItem}</button>
         </div>
     )
 }

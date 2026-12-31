@@ -6,6 +6,18 @@
   box-sizing: border-box;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 // Ensure consistent styling across standalone and embedded calculators
 // and prevent unwanted style inheritance from the host page.
 .calculator-container {
@@ -20,20 +32,7 @@
   text-align: left;
   letter-spacing: normal;
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-
-  h1 {
+  h2 {
     // Scale the heading size for mobile using the original 20px to 26px ratio.
     font-size: calc(var(--dc-heading-size, 1.625em) * 20 / 26);
     letter-spacing: -0.0025em;
@@ -51,12 +50,9 @@
 
   .stdtxt p,
   .stdtxt button,
-  .stdtxt h1,
   .stdtxt h2,
   .stdtxt h3,
-  .stdtxt h4,
-  .stdtxt h5,
-  .stdtxt h6 {
+  .stdtxt h4 {
     margin-bottom: 0;
   }
 
@@ -72,12 +68,9 @@
 
   p,
   button,
-  h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     margin: 0;
     margin-bottom: 0 !important;
     color: $text-primary;
@@ -146,11 +139,11 @@
 }
 
 @include tablet {
-  .calculator-container h1 {
+  .calculator-container h2 {
     font-size: var(--dc-heading-size, 1.25em);
   }
 
-  h1 {
+  h2 {
     line-height: 1.269;
     letter-spacing: -0.00325em;
   }

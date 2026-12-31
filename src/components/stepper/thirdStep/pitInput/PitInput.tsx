@@ -1,3 +1,4 @@
+import { incomeLimitError } from "../../../../utils/donationAmounts"
 import { useState } from "react"
 import type { ValuesProps } from "../../../../types/type"
 import Input from "../../../UI/input/Input"
@@ -26,11 +27,13 @@ function PitInput({ values, setValues, taxRate, info, text, textEmpty, title, hi
         ? ""
         : formatInputValue(draft?.amount === income ? draft.text : income.toString())
 
+    const error = incomeLimitError(values)
+
     const handleToggle = (position: "first" | "second") => {
         const period = position === "first" ? "yearly" : "monthly"
         if (period === incomePeriod) return
 
-        if (income === undefined) {
+        if (income === undefined || error) {
             setValues({ ...values, incomePeriod: period })
             return
         }
@@ -63,10 +66,6 @@ function PitInput({ values, setValues, taxRate, info, text, textEmpty, title, hi
             sanitized = `${integer}.${decimal.slice(0, 2)}`
         }
 
-        if ((Number(sanitized) >= 100000000 && incomePeriod === "yearly") || (Number(sanitized) >= 100000000 / 12 && incomePeriod === "monthly")) {
-            return
-        }
-
         const amount = sanitized === "" ? undefined : Number(sanitized)
         setDraft(amount === undefined ? undefined : { amount, text: sanitized })
         setValues({ ...values, income: amount })
@@ -86,14 +85,14 @@ function PitInput({ values, setValues, taxRate, info, text, textEmpty, title, hi
             <Toggle firstItem="Rocznie" secondItem="Miesięcznie" position={incomePeriod === "yearly" ? "first" : "second"} setPosition={handleToggle} />
             <div className="scale-content">
                 <div className="scale-input">
-                    <Input ariaLabel={title} value={value} placeholder="np. 96 000" onChange={handleChange} prefix="zł" />
+                    <Input error={error} ariaLabel={title} value={value} placeholder="np. 96 000" onChange={handleChange} prefix="zł" />
                     <div className="hint-message-2">
                         <HintMessage title="Dochód" text={hint} open={showHint} />
                     </div>
                 </div>
                 <div className="scale-texts">
                     <p className={`brutto-text ${!value ? "active" : ""}`}>{textEmpty}</p>
-                    <p className={`brutto-text brutto-text-2  ${value ? "active" : ""}`}>{text} {taxRate}%</p>
+                    <p className={`brutto-text brutto-text-2  ${value && !error ? "active" : ""}`}>{text} {taxRate}%</p>
                 </div>
             </div>
         </div>

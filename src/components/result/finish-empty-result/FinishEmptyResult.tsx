@@ -29,9 +29,9 @@ function FinisEmptyhResult({ values, annualDonation, setOpenDetails }: FinishRes
                         Realnie zapłacisz
                     </p>
 
-                    <h2 className="prec">
+                    <p className="prec">
                         {formatInputValue(`${annualDonation}`)} zł
-                    </h2>
+                    </p>
                 </div>
 
                 <button className="details" onClick={()=>setOpenDetails(true)}>

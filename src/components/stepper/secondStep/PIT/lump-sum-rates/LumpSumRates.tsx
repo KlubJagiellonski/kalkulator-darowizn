@@ -21,10 +21,12 @@ interface RateOption {
 
 function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }: LumpSumRates) {
     const rates: RateOption[] = [
+        { rates: [2] },
         { rates: [3] },
         { rates: [5.5] },
         { rates: [8.5] },
         { rates: [8.5, 12.5], prefix: "najem", threshold: 100000 },
+        { rates: [10] },
         { rates: [12] },
         { rates: [14] },
         { rates: [15] },
@@ -47,7 +49,7 @@ function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }:
         <div className={`lump-sum-rates ${isOpen ? "open" : "close"}`}>
             <div ref={ref} className="lump-sum-box">
                 <div className="lump-sum-title-wrapper">
-                    <h5 className="title">Twoja stawka ryczałtu</h5>
+                    <h4 className="title">Twoja stawka ryczałtu</h4>
                     <Hint
                         active={showHint}
                         setActive={setShowHint}
@@ -62,13 +64,17 @@ function LumpSumRates({ isOpen, ref, values, setValues, setShowHint, showHint }:
                 <div className="rates">
                     {rates.map(({ rates, prefix, threshold }) => {
                         const label = `${rates.join("% / ")}%`
+                        const isSelected =
+                            JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) &&
+                            lumpSum?.threshold === threshold
 
                         return (
                             <button
+                                aria-pressed={isSelected}
                                 key={`${label}-${prefix ?? ""}`}
                                 aria-label={`ryczałt ${label.replaceAll(".", ",")}${prefix ? ` (${prefix})` : ""}`}
                                 onClick={() => handleClick({ rates, prefix, threshold })}
-                                className={`rate button button--chip ${    JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) ? "active" : ""}`}
+                                className={`rate button button--chip ${JSON.stringify(lumpSum?.rates) === JSON.stringify(rates) ? "active" : ""}`}
                                 data-threshold={threshold}
                             >
                                 {label.replaceAll(".", ",")}

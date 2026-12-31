@@ -29,8 +29,8 @@ function CIT({ values, setValues }: ValuesProps) {
             <div className="cit-content">
                 <p className="text">Mały podatnik i firma rozpoczynająca działalność płacą 9%. Pozostałe spółki — 19%.</p>
                 <div className="cit-btns">
-                    <button className={`button button--chip btn-cit ${citType === "cit19" ? "active" : ""}`} onClick={() => handleClick("cit19")}>CIT 19%</button>
-                    <button className={`button button--chip btn-cit ${citType === "cit9" ? "active" : ""}`} onClick={() => handleClick("cit9")}>CIT 9%<span> (mały podatnik)</span></button>
+                    <button aria-pressed={citType === "cit19"} className={`button button--chip btn-cit ${citType === "cit19" ? "active" : ""}`} onClick={() => handleClick("cit19")}>CIT 19%</button>
+                    <button aria-pressed={citType === "cit9"} className={`button button--chip btn-cit ${citType === "cit9" ? "active" : ""}`} onClick={() => handleClick("cit9")}>CIT 9%<span> (mały podatnik)</span></button>
                     <div className="hint-message-2">
                         <HintMessage open={showHint} text="Podatek dochodowy od osób prawnych. 9% dla małych podatników i firm rozpoczynających działalność, 19% dla pozostałych spółek." title="Stawka CIT" />
                     </div>

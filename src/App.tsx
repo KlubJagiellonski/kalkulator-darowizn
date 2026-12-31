@@ -19,7 +19,7 @@ function App({
   headerDescription = "Cztery pytania. Policzymy Twój limit odliczenia i pokażemy, ile z darowizny pokrywa niższy podatek.",
   ...calculatorOptions
 }: AppProps) {
-  const { step, values, setValues, changeStep, skipIncome, openDetails, setOpenDetails } =
+  const { step, focusHeading, values, setValues, changeStep, skipIncome, openDetails, setOpenDetails } =
     useCalculator(calculatorOptions)
   const result = calculateDonation(values)
   const steps = getSteps({ values, setValues, step, skipIncome, result })
@@ -31,7 +31,7 @@ function App({
           <div className='header-box'>
             <div className='header-text'>
               {foundationName && <p className='company-name'>{foundationName}</p>}
-              <h1>{headerTitle}</h1>
+              <h2>{headerTitle}</h2>
               <p className='text'>{headerDescription}</p>
             </div>
             <p className='header-year'>
@@ -41,7 +41,7 @@ function App({
         </div>
         <div className='content-wrapper'>
           <div className='stepper-wrapper'>
-            <Stepper step={step} items={steps} setStep={changeStep} />
+            <Stepper step={step} focusHeading={focusHeading} items={steps} setStep={changeStep} />
             <StepperNav values={values} step={step} setStep={changeStep} />
           </div>
           <Result result={result} setOpenDetails={setOpenDetails} values={values} step={step} setStep={changeStep} />

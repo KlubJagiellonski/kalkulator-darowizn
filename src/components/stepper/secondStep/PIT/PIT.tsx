@@ -37,6 +37,7 @@ function PIT({ values, setValues }: ValuesProps) {
                 <div className="pit-btns">
                     <button
                         className={`button button--chip btn-pit ${pitType === "scale" ? "active" : ""}`}
+                        aria-pressed={pitType === "scale"}
                         onClick={() => handleClick("scale")}
                     >
                         skala<span> podatkowa</span>
@@ -44,6 +45,7 @@ function PIT({ values, setValues }: ValuesProps) {
 
                     <button
                         className={`button button--chip btn-pit ${pitType === "lumpSum" ? "active" : ""}`}
+                        aria-pressed={pitType === "lumpSum"}
                         onClick={() => handleClick("lumpSum")}
                     >
                         ryczałt
@@ -51,6 +53,7 @@ function PIT({ values, setValues }: ValuesProps) {
 
                     <button
                         className={`button button--chip btn-pit ${pitType === "flat19" ? "active" : ""}`}
+                        aria-pressed={pitType === "flat19"}
                         onClick={() => handleClick("flat19")}
                     >
                         <span>podatek </span>liniowy 19%

@@ -1,5 +1,6 @@
 import "./Stepper.scss"
 import { useElementHeight } from "../../hooks/useElementHeight"
+import { useEffect, useRef } from "react"
 
 interface StepperProps {
     items: {
@@ -11,11 +12,21 @@ interface StepperProps {
         isBlock?: boolean
     }[],
     step: number,
+    focusHeading?: boolean,
     setStep: (step: number) => void
 }
 
-function Stepper({ items, step, setStep }: StepperProps) {
+function Stepper({ items, step, focusHeading = true, setStep }: StepperProps) {
     const { ref: activeStepRef, height } = useElementHeight<HTMLDivElement>()
+    const activeTitleRef = useRef<HTMLHeadingElement>(null)
+    const previousStep = useRef(step)
+
+    useEffect(() => {
+        if (previousStep.current !== step) {
+            previousStep.current = step
+            if (focusHeading) activeTitleRef.current?.focus()
+        }
+    }, [step, focusHeading])
 
     const changeStep = (step: number) => {
         setStep(step)
@@ -58,7 +69,7 @@ function Stepper({ items, step, setStep }: StepperProps) {
                             onClick={() => changeStep(id + 1)}
                             disabled={!(items[id - 1]?.isValid || step > id + 1) || step === id + 1 || el.isBlock}
                             aria-current={step === id + 1 ? "step" : undefined}
-                            aria-label={`Krok ${id + 1}: ${el.title}`}
+                            aria-label={`${id + 1} · ${el.name}${el.isBlock ? " · Pominięty" : ""}`}
                         >
                             <span className={`dot`} />
                             <span className={`dot-title ${(id + 1 < step || (id + 1 === step && items[step - 1].isValid)) && !el.isBlock ? "checked" : id + 1 === step ? "active" : ""}`}>
@@ -71,14 +82,20 @@ function Stepper({ items, step, setStep }: StepperProps) {
                 </div>
                 <div className="title-wrapper">
                     {items.map((item, id) =>
-                        <h3 key={id} className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
+                        <h3
+                            key={id}
+                            ref={id + 1 === step ? activeTitleRef : undefined}
+                            tabIndex={id + 1 === step ? -1 : undefined}
+                            aria-hidden={id + 1 !== step}
+                            className={`title ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}
+                        >
                             {item.title}
                         </h3>
                     )}
                 </div>
                 <div className="subtitle-wrapper">
                     {items.map((item, id) =>
-                        <p key={id} className={`subtitle ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
+                        <p key={id} aria-hidden={id + 1 !== step} className={`subtitle ${id + 1 === step ? "" : id + 1 >= step ? "r" : "l"}`}>
                             {item.subtitle}
                         </p>
                     )}

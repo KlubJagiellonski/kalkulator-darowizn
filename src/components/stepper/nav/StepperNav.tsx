@@ -1,9 +1,9 @@
 import type { Values } from "../../../types/type"
-import { belowCustomMinimum } from "../../../utils/donationAmounts"
+import { donationAmountError, incomeLimitError } from "../../../utils/donationAmounts"
 import "./StepperNav.scss"
 
 interface StepperNavProps {
-    step: number,
+    step: number
     values: Values
     setStep: (step: number) => void
 }
@@ -14,8 +14,12 @@ function getNavMessage(step: number, values: Values) {
     }
 
     if (step === 2) {
-        if (values.cit && !values.citType) return "Wybierz stawkę CIT, żeby przejść dalej"
-        if (values.pit && !values.pitType) return "Wybierz formę rozliczenia, żeby przejść dalej"
+        if (values.cit && !values.citType) {
+            return "Wybierz stawkę CIT, żeby przejść dalej"
+        }
+        if (values.pit && !values.pitType) {
+            return "Wybierz formę rozliczenia, żeby przejść dalej"
+        }
         if (values.pitType === "lumpSum" && !values.lumpSum) {
             return "Wybierz stawkę ryczałtu, żeby przejść dalej"
         }
@@ -24,8 +28,14 @@ function getNavMessage(step: number, values: Values) {
         }
     }
 
-    if (step === 3 && !values.income) return "Podaj kwotę, żeby zobaczyć swój limit"
-    if (step === 4) return belowCustomMinimum(values) ? "Popraw kwotę darowizny" : "Wszystko policzone"
+    if (step === 3) {
+        if (incomeLimitError(values)) return "Popraw kwotę, żeby zobaczyć swój limit"
+        if (!values.income) return "Podaj kwotę, żeby zobaczyć swój limit"
+    }
+
+    if (step === 4) {
+        return donationAmountError(values) ? "Popraw kwotę darowizny" : "Wszystko policzone"
+    }
 
     return "Aby przejść dalej, wybierz przycisk „Dalej”"
 }
@@ -34,10 +44,10 @@ function StepperNav({ step, setStep, values }: StepperNavProps) {
     const message = getNavMessage(step, values)
 
     return (
-        <div className={`btns ${step == 1 ? "hide" : ""}`}>
+        <div className={`btns ${step === 1 ? "hide" : ""}`}>
             <div className="btn-box">
                 <button
-                    disabled={step == 1}
+                    disabled={step === 1}
                     className="button button--ghost button-stepper"
                     onClick={() => setStep(step - 1)}
                 >

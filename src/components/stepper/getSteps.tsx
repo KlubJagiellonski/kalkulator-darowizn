@@ -1,6 +1,6 @@
 import type { DonationResult } from "../../utils/donationResult"
 import type { ValuesProps } from '../../types/type'
-import { belowCustomMinimum } from '../../utils/donationAmounts'
+import { donationAmountError, incomeLimitError } from '../../utils/donationAmounts'
 import FirstStep from './firstStep/FirstStep'
 import SecondStep from './secondStep/SecondStep'
 import ThirdStep from './thirdStep/ThirdStep'
@@ -44,7 +44,7 @@ export function getSteps({ values, setValues, step, skipIncome, result }: StepOp
           : "Przy ryczałcie limit liczy się od przychodu",
       name: "Dochód",
       children: <ThirdStep taxRate={Array.isArray(result.taxRate) ? result.taxRate[0] : result.taxRate} values={values} setValues={setValues} />,
-      isValid: !!values.income,
+      isValid: !!values.income && !incomeLimitError(values),
       isBlock: skipIncome
     },
     {
@@ -52,7 +52,7 @@ export function getSteps({ values, setValues, step, skipIncome, result }: StepOp
       subtitle: "Jednorazowo albo co miesiąc",
       name: "Kwota",
       children: <FourthStep result={result} values={values} setValues={setValues} />,
-      isValid: step === 4 && !!values.donationAmount && !belowCustomMinimum(values),
+      isValid: step === 4 && !!values.donationAmount && !donationAmountError(values),
     },
   ]
 }
