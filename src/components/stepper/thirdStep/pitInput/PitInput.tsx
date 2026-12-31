@@ -17,6 +17,8 @@ interface PitInputProps extends ValuesProps {
     title: string
     hint: string
     showSocialSecurityInput?: boolean
+    socialSecurityTextEmpty?: string
+    socialSecurityText?: string
 }
 
 function PitInput({
@@ -28,7 +30,9 @@ function PitInput({
     textEmpty,
     title,
     hint,
-    showSocialSecurityInput = false
+    showSocialSecurityInput = false,
+    socialSecurityTextEmpty,
+    socialSecurityText
 }: PitInputProps) {
     const {
         income,
@@ -45,7 +49,9 @@ function PitInput({
 
     const value = income === undefined
         ? ""
-        : formatInputValue(draft?.amount === income ? draft.text : income.toString())
+        : formatInputValue(
+            draft?.amount === income ? draft.text : income.toString()
+        )
 
     const socialSecurityValue = socialSecurityContributions === undefined
         ? ""
@@ -98,21 +104,46 @@ function PitInput({
         setSocialSecurityDraft(
             amount === undefined ? undefined : { amount, text: sanitized }
         )
-        setValues({ ...values, socialSecurityContributions: amount })
+
+        setValues({
+            ...values,
+            socialSecurityContributions: amount
+        })
     }
 
     const handleToggle = (position: "first" | "second") => {
         const period = position === "first" ? "yearly" : "monthly"
+
         if (period === incomePeriod) return
 
-        if (income === undefined || error) {
-            setValues({ ...values, incomePeriod: period })
-            return
+        const convertAmount = (amount: number | undefined) => {
+            if (amount === undefined) return undefined
+            return period === "yearly" ? amount * 12 : amount / 12
         }
 
-        const amount = period === "yearly" ? income * 12 : income / 12
-        setDraft({ amount, text: amount.toFixed(2) })
-        setValues({ ...values, incomePeriod: period, income: amount })
+        const newIncome = convertAmount(income)
+        const newSocialSecurity = convertAmount(socialSecurityContributions)
+
+        if (newIncome !== undefined && !error) {
+            setDraft({
+                amount: newIncome,
+                text: newIncome.toFixed(2)
+            })
+        }
+
+        if (newSocialSecurity !== undefined) {
+            setSocialSecurityDraft({
+                amount: newSocialSecurity,
+                text: newSocialSecurity.toFixed(2)
+            })
+        }
+
+        setValues({
+            ...values,
+            incomePeriod: period,
+            income: newIncome,
+            socialSecurityContributions: newSocialSecurity
+        })
     }
 
     return (
@@ -120,7 +151,13 @@ function PitInput({
             <div className="title-wrapper">
                 <p className="number">03</p>
                 <p className="title">{title}</p>
-                <Hint active={showHint} setActive={setShowHint} label="informacja o Przychodzie" />
+
+                <Hint
+                    active={showHint}
+                    setActive={setShowHint}
+                    label="informacja o Przychodzie"
+                />
+
                 <div className="hint-message-1">
                     <HintMessage title="Dochód" text={hint} open={showHint} />
                 </div>
@@ -145,6 +182,7 @@ function PitInput({
                         onChange={handleChange}
                         prefix="zł"
                     />
+
                     <div className="hint-message-2">
                         <HintMessage title="Dochód" text={hint} open={showHint} />
                     </div>
@@ -154,51 +192,36 @@ function PitInput({
                     <p className={`brutto-text ${!value ? "active" : ""}`}>
                         {textEmpty}
                     </p>
+
                     <p className={`brutto-text brutto-text-2 ${value && !error ? "active" : ""}`}>
                         {text} {taxRate}%
                     </p>
                 </div>
             </div>
 
-            {showSocialSecurityInput &&
+            {showSocialSecurityInput && (
                 <div className="scale-content">
                     <div className="scale-input">
                         <Input
-                            ariaLabel="Roczne składki na ubezpieczenia społeczne"
+                            ariaLabel="Składki na ubezpieczenia społeczne"
                             value={socialSecurityValue}
                             placeholder="np. 17 823"
                             onChange={handleSocialSecurityChange}
                             prefix="zł"
                         />
-                        <div className="hint-message-2">
-                            <HintMessage title="Dochód" text={hint} open={showHint} />
-                        </div>
                     </div>
 
                     <div className="scale-texts">
-                        <p className={`brutto-text ${!value ? "active" : ""}`}>
-                            Podaj sumę składek społecznych zapłaconych w ciągu roku.
+                        <p className={`brutto-text ${!socialSecurityValue ? "active" : ""}`}>
+                            {socialSecurityTextEmpty}
+                        </p>
+
+                        <p className={`brutto-text brutto-text-2 ${socialSecurityValue ? "active" : ""}`}>
+                            {socialSecurityText}
                         </p>
                     </div>
                 </div>
-            }
-            {/* {showSocialSecurityInput && (
-                <div className="social-security-input">
-                    <label htmlFor="social-security-contributions">
-                        Roczne składki na ubezpieczenia społeczne
-                    </label>
-                    <Input
-                        ariaLabel="Roczne składki na ubezpieczenia społeczne"
-                        value={socialSecurityValue}
-                        placeholder="np. 17 823"
-                        onChange={handleSocialSecurityChange}
-                        prefix="zł"
-                    />
-                    <p className="info">
-                        Podaj sumę składek społecznych zapłaconych w ciągu roku.
-                    </p>
-                </div>
-            )} */}
+            )}
         </div>
     )
 }

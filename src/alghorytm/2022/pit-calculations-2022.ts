@@ -1,3 +1,4 @@
+
 import type { Result } from './types';
 
 const SOCIAL_SECURITY_FREE = 3600;
@@ -9,8 +10,10 @@ const TAX_2_RATE = 0.32;
 
 export const calculateForPIT2022 = (
     annualIncome: number,
+    socialSecurityContributions: number = 0,
     donationAmount: number = 0
 ): Result => {
+    // Limit darowizny liczony od dochodu przed składkami ZUS.
     const donationSum = Math.round(
         countDonationForPIT(annualIncome)
     );
@@ -20,12 +23,18 @@ export const calculateForPIT2022 = (
         donationSum
     );
 
+    // Podstawa opodatkowania po odjęciu składek ZUS.
+    const taxableIncome = Math.max(
+        0,
+        annualIncome - socialSecurityContributions
+    );
+
     const z1 = Math.round(
-        countTax(annualIncome)
+        countTax(taxableIncome)
     );
 
     const z2 = Math.round(
-        countTax(annualIncome, deductibleAmount)
+        countTax(taxableIncome, deductibleAmount)
     );
 
     const taxDeduction = Math.max(
